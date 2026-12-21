@@ -1375,7 +1375,7 @@
                 return;
               }
             }
-            await bio.authenticate({
+            await (bio.internalAuthenticate ? bio.internalAuthenticate : bio.authenticate)({
               reason: 'Konfirmasi sidik jari untuk mengaktifkan login biometrik',
               androidTitle: 'Sinkronisasi Sidik Jari',
               allowDeviceCredential: true
@@ -1452,7 +1452,7 @@
         try {
           if (hasCapacitorBiometric()) {
             const bio = (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth);
-            await bio.authenticate({
+            await (bio.internalAuthenticate ? bio.internalAuthenticate : bio.authenticate)({
               reason: 'Gunakan sidik jari untuk membuka Rekapan Harian',
               androidTitle: 'Login Sidik Jari',
               allowDeviceCredential: true
