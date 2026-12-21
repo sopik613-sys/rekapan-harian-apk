@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Rekapan Harian 30 Hari</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122542;
+      --navy-light: #2c5282;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --teal-bg: #e6fffa;
+      --teal-border: #81e6d9;
+      --teal-text: #0f766e;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(40px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
+    input, select, textarea {
+      font-size: 16px !important; /* Mencegah auto-zoom di iOS & Android */
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Halaman Login - Tersembunyi default */
+    .login-screen {
+      display: none !important;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 55%, #334155 100%);
+    }
+
+    .login-screen.active {
+      display: flex !important;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(27, 54, 93, 0.25);
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .login-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .login-field {
+      margin-bottom: 14px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 11px 12px;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .login-field input:focus {
+      background: #ffffff;
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.16);
+    }
+
+    .login-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 16px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .login-remember input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .login-error {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-hint {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .login-hint strong {
+      color: var(--navy);
+    }
+
+    /* PIN Login Styles */
+    .pin-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 18px;
+      min-height: 24px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      background: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--navy);
+      border-color: var(--navy);
+      transform: scale(1.1);
+    }
+
+    .pin-display.state-success .pin-dot.filled {
+      background: var(--teal-text);
+      border-color: var(--teal-text);
+    }
+
+    .pin-display.state-error .pin-dot.filled {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-display.shake {
+      animation: pinShake 0.35s ease-in-out;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto 14px;
+    }
+
+    .pin-key {
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .pin-key:active {
+      background: #e2e8f0;
+      transform: scale(0.95);
+    }
+
+    .pin-key.action-del {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 20px;
+    }
+
+    .pin-key.action-ok {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      font-size: 20px;
+    }
+
+    .pin-key.action-ok:active {
+      background: var(--navy-dark);
+    }
+
+    /* Biometric / Fingerprint Login Styles */
+    .bio-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 14px;
+    }
+
+    .btn-biometric {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 280px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--navy-light);
+      background: #f0f9ff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-biometric:active {
+      background: #e0f2fe;
+      transform: scale(0.98);
+    }
+
+    .btn-biometric svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .bio-status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .bio-status-box.active {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+      color: var(--teal-text);
+    }
+
+    .bio-status-box.warn {
+      background: var(--amber-bg);
+      border-color: #fcd34d;
+      color: var(--amber-text);
+    }
+
+    /* Header Sticky */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 14px calc(12px + env(safe-area-inset-left));
+      box-shadow: 0 2px 10px rgba(27, 54, 93, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .save-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .btn-logout {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-logout:active {
+      transform: scale(0.97);
+    }
+
+    .period-picker label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 4px;
+    }
+
+    .period-picker select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy);
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* Ringkasan Atas */
+    .summary-section {
+      margin-top: 14px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .stat-card .value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-card.highlight {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .stat-card.highlight .label {
+      color: var(--teal-text);
+    }
+
+    .stat-card.highlight .value {
+      color: #0d5c55;
+      font-size: 16px;
+    }
+
+    .sub-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stat-card.highlight .sub-note {
+      color: var(--teal-text);
+      opacity: 0.9;
+    }
+
+    /* Navigasi Tab */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin: 16px 0 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Card Konten */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Tabel Omset - Pas 100% Lebar Layar HP tanpa Scroll Horizontal */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 4px;
+      border-bottom: 2px solid var(--border);
+      word-wrap: break-word;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .day-meta {
+      font-size: 12px;
+      line-height: 1.25;
+      overflow: hidden;
+    }
+
+    .day-name {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
+    }
+
+    input:disabled {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .omset-input {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 6px !important;
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tfoot td {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 2px solid var(--navy);
+      padding: 10px 4px;
+      font-size: 12px;
+    }
+
+    /* Daftar Pengeluaran */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .expense-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-bos {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid #fcd34d;
+    }
+
+    .badge-bersama {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .expense-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .expense-fields {
+        grid-template-columns: 160px 1fr 160px;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #f8fafc;
+      border: 1px dashed var(--input-border);
+      border-radius: 10px;
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .btn-group {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Statistik Detail */
+    .stats-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat .k {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .mini-stat .v {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .expense-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .expense-totals .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .expense-totals .row.total {
+      border-top: 1px solid var(--input-border);
+      padding-top: 6px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .password-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .password-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Toast Notifikasi - Tersembunyi default & fixed */
+    .toast {
+      display: none !important;
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 400;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      display: block !important;
+    }
+
+    /* Modal Konfirmasi - Tersembunyi default & fixed */
+    .modal-backdrop {
+      display: none !important;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex !important;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .modal p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .app-title { font-size: 16px; }
+      .card { padding: 11px; }
+      .stat-card { padding: 10px; }
+      .stat-card .value { font-size: 14px; }
+      .tab-btn { font-size: 12px; padding: 9px 4px; }
+      table { font-size: 12px; }
+      .day-meta { font-size: 11px; }
+      .day-name { font-size: 10px; }
+      th, td { padding: 5px 3px; }
+      .omset-input { padding: 6px 4px !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman Login -->
+  <section id="loginScreen" class="login-screen active" aria-label="Halaman Login">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-icon">Rp</div>
+        <h1 class="login-title">Rekapan Harian 30 Hari</h1>
+        <p class="login-subtitle">Masukkan PIN untuk masuk sebagai Admin</p>
+      </div>
+
+      <div id="loginError" class="login-error" role="alert"></div>
+
+      <div id="pinDisplay" class="pin-display" aria-label="Indikator PIN"></div>
+
+      <div id="bioLoginWrap" class="bio-btn-wrap hidden">
+        <button type="button" id="btnBiometricLogin" class="btn-biometric">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+            <path d="M2 12a10 10 0 0 1 18-6"/>
+            <path d="M2 16h.01"/>
+            <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+            <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+          </svg>
+          <span>Masuk dengan Sidik Jari</span>
+        </button>
+      </div>
+
+      <div class="pin-keypad" role="group" aria-label="Tombol Angka PIN">
+        <button type="button" class="pin-key" data-pin-key="1">1</button>
+        <button type="button" class="pin-key" data-pin-key="2">2</button>
+        <button type="button" class="pin-key" data-pin-key="3">3</button>
+        <button type="button" class="pin-key" data-pin-key="4">4</button>
+        <button type="button" class="pin-key" data-pin-key="5">5</button>
+        <button type="button" class="pin-key" data-pin-key="6">6</button>
+        <button type="button" class="pin-key" data-pin-key="7">7</button>
+        <button type="button" class="pin-key" data-pin-key="8">8</button>
+        <button type="button" class="pin-key" data-pin-key="9">9</button>
+        <button type="button" class="pin-key action-del" data-pin-action="back" aria-label="Hapus">⌫</button>
+        <button type="button" class="pin-key" data-pin-key="0">0</button>
+        <button type="button" class="pin-key action-ok" data-pin-action="ok" aria-label="Masuk">✓</button>
+      </div>
+
+      <label class="login-remember" for="rememberMe" style="justify-content: center;">
+        <input type="checkbox" id="rememberMe">
+        <span>Ingat saya di perangkat ini</span>
+      </label>
+
+      <div class="login-hint" style="text-align: center;">
+        <strong>PIN Default:</strong> 1234 (dapat diubah di dalam aplikasi)
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplikasi Utama -->
+  <div id="appShell" class="hidden">
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <h1 class="app-title">Rekapan Harian 30 Hari</h1>
+          <div class="header-actions">
+            <span class="role-badge" id="roleBadge">Admin</span>
+            <span class="save-badge" id="saveStatus">Tersimpan otomatis</span>
+            <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
+          </div>
+        </div>
+        <div class="period-picker">
+          <label for="periodSelect">Pilih Periode (12 Siklus)</label>
+          <select id="periodSelect" aria-label="Pilih Periode"></select>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Ringkasan Atas -->
+      <section class="summary-section" aria-label="Ringkasan Perhitungan">
+        <div class="summary-grid">
+          <div class="stat-card">
+            <span class="label">Total Omset (30 Hari)</span>
+            <div class="value" id="sumTotalOmset">Rp0</div>
+          </div>
+          <div class="stat-card">
+            <span class="label">Total Persen (10%)</span>
+            <div class="value" id="sumTotalPersen">Rp0</div>
+          </div>
+          <div class="stat-card">
+            <span class="label">Sewa Ruko / Bulan</span>
+            <div class="value" id="sumSewaBulan">Rp0</div>
+          </div>
+          <div class="stat-card">
+            <span class="label">Pengeluaran Bersama</span>
+            <div class="value" id="sumPengeluaranBersama">Rp0</div>
+            <div class="sub-note">Non-Alat (bagi 2)</div>
+          </div>
+          <div class="stat-card">
+            <span class="label">Potongan Alat (Bos)</span>
+            <div class="value" id="sumPengeluaranAlat">Rp0</div>
+            <div class="sub-note">Khusus kata "alat"</div>
+          </div>
+          <div class="stat-card">
+            <span class="label">Sisa Bersih (Sebelum Bagi 2)</span>
+            <div class="value" id="sumSisaBersih">Rp0</div>
+          </div>
+          <div class="stat-card highlight">
+            <span class="label">Bagian Anda (Bagi 2)</span>
+            <div class="value" id="sumBagianAnda">Rp0</div>
+            <div class="sub-note">Utuh tanpa potong Alat</div>
+          </div>
+          <div class="stat-card highlight">
+            <span class="label">Bagian Bos (Bagi 2 - Alat)</span>
+            <div class="value" id="sumBagianBos">Rp0</div>
+            <div class="sub-note">Sudah dipotong Alat</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Navigasi -->
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-omset" role="tab" aria-selected="true">Omset Harian</button>
+        <button type="button" class="tab-btn" data-tab="tab-pengeluaran" role="tab" aria-selected="false">Pengeluaran</button>
+        <button type="button" class="tab-btn" data-tab="tab-statistik" role="tab" aria-selected="false">Statistik &amp; Data</button>
+      </nav>
+
+      <!-- Tab 1: Omset Harian -->
+      <section id="tab-omset" class="tab-panel active" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tabel Omset 30 Hari</h2>
+            <span class="badge badge-bersama" id="omsetRangeLabel">-</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30px;">No</th>
+                  <th style="width: 30%;">Tanggal</th>
+                  <th class="num" style="width: 38%;">Omset (Rp)</th>
+                  <th class="num" style="width: 24%;">10%</th>
+                </tr>
+              </thead>
+              <tbody id="omsetTbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">TOTAL</td>
+                  <td class="num" id="footTotalOmset">Rp0</td>
+                  <td class="num" id="footTotalPersen">Rp0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Catatan Pengeluaran -->
+      <section id="tab-pengeluaran" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Catatan Pengeluaran</h2>
+            <button type="button" class="btn btn-primary" id="btnAddExpense">+ Tambah Baris</button>
+          </div>
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
+            Tips: Tulis kata <strong>Alat</strong> di keterangan (misal: <em>Alat Alat</em>, <em>Beli Alat</em>) agar otomatis diberi tanda <strong>Potong Bos</strong> dan dipotong langsung dari Bagian Bos.
+          </div>
+          <div class="expense-list" id="expenseList"></div>
+
+          <div class="expense-totals">
+            <div class="row">
+              <span>Pengeluaran Bersama (Non-Alat)</span>
+              <strong id="expTotalBersama">Rp0</strong>
+            </div>
+            <div class="row">
+              <span>Pengeluaran Alat (Potong Bos)</span>
+              <strong id="expTotalAlat">Rp0</strong>
+            </div>
+            <div class="row total">
+              <span>Total Semua Pengeluaran</span>
+              <strong id="expTotalAll">Rp0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Statistik & Pengaturan -->
+      <section id="tab-statistik" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Statistik Ringkas Bulanan</h2>
+          <div class="stats-list">
+            <div class="mini-stat">
+              <span class="k">Rata-rata / Hari (Aktif)</span>
+              <span class="v" id="statAvg">Rp0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="k">Jumlah Hari Terisi</span>
+              <span class="v" id="statDays">0 / 30</span>
+            </div>
+            <div class="mini-stat">
+              <span class="k">Omset Tertinggi</span>
+              <span class="v" id="statMax">Rp0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="k">Omset Terendah (Aktif)</span>
+              <span class="v" id="statMin">Rp0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">Pengaturan Sewa Ruko (Periode Ini)</h2>
+          <label class="field-label" for="sewaTahunInput">Sewa Ruko / Tahun (Rp)</label>
+          <input type="number" id="sewaTahunInput" inputmode="numeric" min="0" step="100000" placeholder="15000000">
+          <div class="sub-note" style="margin-top: 6px;">
+            Otomatis dibagi 12 menjadi Sewa Ruko / Bulan: <strong id="sewaBulanPreview">Rp1.250.000</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">Backup &amp; Kelola Data</h2>
+          <p style="font-size: 12px; color: var(--muted); margin: 0 0 12px;">
+            Semua perubahan tersimpan otomatis di browser perangkat ini. Gunakan <strong>Export JSON</strong> untuk memindahkan data ke HP Bos atau sebagai cadangan.
+          </p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btnExport">Export JSON Backup</button>
+            <button type="button" class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
+            <button type="button" class="btn btn-secondary" id="btnImportTrigger">Import JSON</button>
+            <button type="button" class="btn btn-danger" id="btnReset" style="padding: 10px 14px; font-size: 14px;">Reset Data Awal</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
+        </div>
+
+        <div class="card" id="passwordCard">
+          <h2 class="card-title" style="margin-bottom: 8px;">Ubah PIN Login</h2>
+          <p style="font-size: 12px; color: var(--muted); margin: 0 0 12px;">
+            Gunakan 4–6 digit angka untuk PIN baru. Perubahan tersimpan otomatis di browser perangkat ini.
+          </p>
+          <div class="login-field">
+            <label for="oldPinInput">PIN Lama</label>
+            <input type="password" id="oldPinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN lama">
+          </div>
+          <div class="password-grid">
+            <div class="login-field">
+              <label for="newPinInput">PIN Baru (4–6 digit angka)</label>
+              <input type="password" id="newPinInput" inputmode="numeric" maxlength="6" placeholder="Contoh: 5678">
+            </div>
+            <div class="login-field">
+              <label for="confirmPinInput">Konfirmasi PIN Baru</label>
+              <input type="password" id="confirmPinInput" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN baru">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btnSavePin">Simpan PIN Baru</button>
+        </div>
+
+        <div class="card" id="biometricCard">
+          <h2 class="card-title" style="margin-bottom: 8px;">Keamanan &amp; Sidik Jari</h2>
+          <div id="bioStatusBox" class="bio-status-box">
+            Memeriksa dukungan sensor sidik jari perangkat...
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btnEnableBio">Aktifkan / Sinkronkan Sidik Jari HP</button>
+            <button type="button" class="btn btn-danger hidden" id="btnDisableBio" style="padding: 10px 14px; font-size: 14px;">Nonaktifkan Sidik Jari</button>
+          </div>
+          <div class="sub-note" style="margin-top: 8px;">
+            Sidik jari bekerja otomatis di aplikasi APK (Capacitor) atau web dengan HTTPS. Jika dibatalkan atau sensor tidak tersedia, kamu selalu bisa masuk menggunakan PIN.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal Konfirmasi -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalMessage">Apakah Anda yakin?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Batal</button>
+        <button type="button" class="btn btn-danger" id="modalConfirm" style="padding: 10px 14px; font-size: 14px;">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Cegah pinch-to-zoom di iOS Safari
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(evtName => {
+        document.addEventListener(evtName, (e) => {
+          e.preventDefault();
+        }, { passive: false });
+      });
+
+      // Cegah multi-touch zoom di semua browser HP
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Cegah double-tap zoom
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag !== 'input' && tag !== 'select' && tag !== 'textarea' && tag !== 'button') {
+            e.preventDefault();
+          }
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      const STORAGE_KEY = 'rekapan_harian_30_hari_v1';
+      const AUTH_PIN_KEY = 'rekapan_harian_pin_v1';
+      const SESSION_KEY = 'rekapan_harian_session_v1';
+      const BIO_ENABLED_KEY = 'rekapan_harian_bio_enabled_v1';
+      const BIO_CRED_ID_KEY = 'rekapan_harian_bio_cred_id_v1';
+      const DEFAULT_SEWA_TAHUN = 15000000;
+      const DEFAULT_PIN = '1234';
+
+      let currentUser = null;
+      let enteredPin = '';
+      let pinLocked = false;
+      let pinResetTimer = null;
+      let bioPromptInFlight = false;
+
+      // Utilitas Base64URL untuk WebAuthn
+      function bufferToBase64Url(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function base64UrlToBuffer(base64Url) {
+        const padding = '='.repeat((4 - (base64Url.length % 4)) % 4);
+        const base64 = (base64Url + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const raw = atob(base64);
+        const buffer = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) {
+          buffer[i] = raw.charCodeAt(i);
+        }
+        return buffer.buffer;
+      }
+
+      function hasCapacitorBiometric() {
+        return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BiometricAuth);
+      }
+
+      function isSecureForWebAuthn() {
+        return window.isSecureContext && typeof navigator !== 'undefined' && !!navigator.credentials && typeof PublicKeyCredential !== 'undefined';
+      }
+
+      function isBioEnabled() {
+        try {
+          return localStorage.getItem(BIO_ENABLED_KEY) === '1';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getSavedCredId() {
+        try {
+          return localStorage.getItem(BIO_CRED_ID_KEY) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function updateBioUI() {
+        const loginWrap = document.getElementById('bioLoginWrap');
+        const statusBox = document.getElementById('bioStatusBox');
+        const btnEnable = document.getElementById('btnEnableBio');
+        const btnDisable = document.getElementById('btnDisableBio');
+        const enabled = isBioEnabled();
+        const capReady = hasCapacitorBiometric();
+        const webReady = isSecureForWebAuthn();
+
+        if (loginWrap) {
+          if (enabled && (capReady || webReady)) {
+            loginWrap.classList.remove('hidden');
+          } else {
+            loginWrap.classList.add('hidden');
+          }
+        }
+
+        if (!statusBox || !btnEnable || !btnDisable) return;
+
+        statusBox.classList.remove('active', 'warn');
+        if (enabled) {
+          statusBox.classList.add('active');
+          statusBox.innerHTML = '<strong>Status: Sidik jari aktif.</strong> Kamu bisa masuk menggunakan sensor sidik jari HP (PIN tetap tersedia sebagai cadangan).';
+          btnEnable.textContent = 'Sinkronkan Ulang Sidik Jari HP';
+          btnDisable.classList.remove('hidden');
+        } else if (capReady) {
+          statusBox.innerHTML = '<strong>Status: Belum aktif.</strong> Aplikasi APK (Capacitor) mendukung sensor sidik jari native perangkat ini.';
+          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          btnDisable.classList.add('hidden');
+        } else if (webReady) {
+          statusBox.innerHTML = '<strong>Status: Belum aktif.</strong> Browser mendukung WebAuthn Passkey (sidik jari/biometrik bawaan HP).';
+          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          btnDisable.classList.add('hidden');
+        } else {
+          statusBox.classList.add('warn');
+          statusBox.innerHTML = '<strong>Perhatian:</strong> Lingkungan saat ini (misalnya <code>file://</code> atau HTTP biasa) belum mendukung WebAuthn. Gunakan <strong>HTTPS</strong> atau build menjadi <strong>APK Capacitor</strong> untuk mengaktifkan sidik jari. Login PIN tetap berjalan normal.';
+          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          btnDisable.classList.add('hidden');
+        }
+      }
+
+      async function registerBiometric() {
+        try {
+          if (hasCapacitorBiometric()) {
+            const bio = window.Capacitor.Plugins.BiometricAuth;
+            if (typeof bio.checkBiometry === 'function') {
+              const info = await bio.checkBiometry();
+              if (info && info.isAvailable === false) {
+                showToast('Sensor sidik jari tidak tersedia di perangkat ini');
+                return;
+              }
+            }
+            await bio.authenticate({
+              reason: 'Konfirmasi sidik jari untuk mengaktifkan login biometrik',
+              title: 'Sinkronisasi Sidik Jari',
+              allowDeviceCredential: true
+            });
+            localStorage.setItem(BIO_ENABLED_KEY, '1');
+            localStorage.setItem(BIO_CRED_ID_KEY, 'capacitor-native');
+            updateBioUI();
+            showToast('Sidik jari HP berhasil diaktifkan');
+            return;
+          }
+
+          if (!isSecureForWebAuthn()) {
+            showToast('Sidik jari memerlukan HTTPS atau APK Capacitor');
+            return;
+          }
+
+          if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
+            const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+            if (!available) {
+              showToast('Perangkat ini belum memiliki sensor biometrik yang aktif');
+              return;
+            }
+          }
+
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          const userId = new Uint8Array(16);
+          crypto.getRandomValues(userId);
+
+          const credential = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: {
+                name: 'Rekapan Harian 30 Hari'
+              },
+              user: {
+                id: userId,
+                name: 'admin',
+                displayName: 'Admin Rekapan'
+              },
+              pubKeyCredParams: [
+                { type: 'public-key', alg: -7 },
+                { type: 'public-key', alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: 'platform',
+                userVerification: 'required',
+                residentKey: 'preferred'
+              },
+              timeout: 60000
+            }
+          });
+
+          if (credential && credential.rawId) {
+            localStorage.setItem(BIO_ENABLED_KEY, '1');
+            localStorage.setItem(BIO_CRED_ID_KEY, bufferToBase64Url(credential.rawId));
+            updateBioUI();
+            showToast('Sidik jari HP berhasil disinkronkan');
+          } else {
+            showToast('Gagal mendaftarkan sidik jari, silakan gunakan PIN');
+          }
+        } catch (err) {
+          console.warn('Biometric register cancelled/failed:', err);
+          showToast('Sidik jari dibatalkan atau belum didukung');
+        }
+      }
+
+      async function authenticateWithBiometric(isAutoTrigger) {
+        if (bioPromptInFlight || currentUser) return;
+        if (!isBioEnabled()) return;
+
+        const remember = document.getElementById('rememberMe').checked;
+        bioPromptInFlight = true;
+        try {
+          if (hasCapacitorBiometric()) {
+            const bio = window.Capacitor.Plugins.BiometricAuth;
+            await bio.authenticate({
+              reason: 'Gunakan sidik jari untuk membuka Rekapan Harian',
+              title: 'Login Sidik Jari',
+              allowDeviceCredential: true
+            });
+            const user = { username: 'admin', role: 'admin' };
+            saveSession(user, remember);
+            clearPinInput();
+            showApp(user);
+            showToast('Berhasil masuk dengan sidik jari');
+            return;
+          }
+
+          if (!isSecureForWebAuthn()) {
+            if (!isAutoTrigger) {
+              showToast('Sidik jari memerlukan HTTPS atau APK Capacitor');
+            }
+            return;
+          }
+
+          const credId = getSavedCredId();
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+
+          const publicKeyOptions = {
+            challenge,
+            userVerification: 'required',
+            timeout: 60000
+          };
+
+          if (credId && credId !== 'capacitor-native') {
+            publicKeyOptions.allowCredentials = [
+              {
+                id: base64UrlToBuffer(credId),
+                type: 'public-key',
+                transports: ['internal']
+              }
+            ];
+          }
+
+          const assertion = await navigator.credentials.get({ publicKey: publicKeyOptions });
+          if (assertion) {
+            const user = { username: 'admin', role: 'admin' };
+            saveSession(user, remember);
+            clearPinInput();
+            showApp(user);
+            showToast('Berhasil masuk dengan sidik jari');
+          }
+        } catch (err) {
+          console.warn('Biometric auth cancelled/failed:', err);
+          if (!isAutoTrigger) {
+            showToast('Sidik jari gagal atau dibatalkan, silakan pakai PIN');
+          }
+        } finally {
+          bioPromptInFlight = false;
+        }
+      }
+
+      function disableBiometric() {
+        try {
+          localStorage.removeItem(BIO_ENABLED_KEY);
+          localStorage.removeItem(BIO_CRED_ID_KEY);
+          updateBioUI();
+          showToast('Sidik jari dinonaktifkan. Gunakan PIN untuk masuk');
+        } catch (err) {
+          showToast('Gagal menonaktifkan sidik jari');
+        }
+      }
+
+      function loadPin() {
+        try {
+          const saved = localStorage.getItem(AUTH_PIN_KEY);
+          if (saved && /^\d{4,6}$/.test(saved)) {
+            return saved;
+          }
+          return DEFAULT_PIN;
+        } catch (err) {
+          return DEFAULT_PIN;
+        }
+      }
+
+      function savePin(newPin) {
+        try {
+          localStorage.setItem(AUTH_PIN_KEY, String(newPin));
+        } catch (err) {
+          showToast('Gagal menyimpan PIN baru');
+        }
+      }
+
+      function renderPinDots() {
+        const displayEl = document.getElementById('pinDisplay');
+        if (!displayEl) return;
+        const expectedLen = loadPin().length;
+        const totalDots = Math.max(expectedLen, enteredPin.length);
+        displayEl.innerHTML = '';
+        for (let i = 0; i < totalDots; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'pin-dot' + (i < enteredPin.length ? ' filled' : '');
+          displayEl.appendChild(dot);
+        }
+      }
+
+      function clearPinInput() {
+        enteredPin = '';
+        const displayEl = document.getElementById('pinDisplay');
+        if (displayEl) {
+          displayEl.classList.remove('state-success', 'state-error', 'shake');
+        }
+        renderPinDots();
+      }
+
+      function submitPin() {
+        if (pinLocked) return;
+        const expected = loadPin();
+        const errorEl = document.getElementById('loginError');
+        const displayEl = document.getElementById('pinDisplay');
+        const remember = document.getElementById('rememberMe').checked;
+
+        if (enteredPin.length < 4) {
+          errorEl.textContent = 'PIN minimal 4 digit';
+          errorEl.classList.add('show');
+          return;
+        }
+
+        if (enteredPin === expected) {
+          pinLocked = true;
+          errorEl.classList.remove('show');
+          displayEl.classList.remove('state-error', 'shake');
+          displayEl.classList.add('state-success');
+          clearTimeout(pinResetTimer);
+          pinResetTimer = setTimeout(() => {
+            const user = { username: 'admin', role: 'admin' };
+            saveSession(user, remember);
+            pinLocked = false;
+            clearPinInput();
+            showApp(user);
+            showToast('Selamat datang, Admin!');
+          }, 320);
+        } else {
+          pinLocked = true;
+          errorEl.textContent = 'PIN salah, silakan coba lagi';
+          errorEl.classList.add('show');
+          displayEl.classList.remove('state-success', 'shake');
+          displayEl.classList.add('state-error');
+          void displayEl.offsetWidth;
+          displayEl.classList.add('shake');
+          clearTimeout(pinResetTimer);
+          pinResetTimer = setTimeout(() => {
+            pinLocked = false;
+            clearPinInput();
+          }, 650);
+        }
+      }
+
+      function getSavedSession() {
+        try {
+          const rawSession = sessionStorage.getItem(SESSION_KEY);
+          if (rawSession) return JSON.parse(rawSession);
+          const rawLocal = localStorage.getItem(SESSION_KEY);
+          if (rawLocal) return JSON.parse(rawLocal);
+          return null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveSession(user, remember) {
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(SESSION_KEY);
+          const payload = JSON.stringify(user);
+          if (remember) {
+            localStorage.setItem(SESSION_KEY, payload);
+          } else {
+            sessionStorage.setItem(SESSION_KEY, payload);
+          }
+        } catch (err) {
+          console.error('Gagal menyimpan sesi:', err);
+        }
+      }
+
+      function clearSession() {
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(SESSION_KEY);
+        } catch (err) {
+          console.error('Gagal menghapus sesi:', err);
+        }
+      }
+
+      function showApp(user) {
+        currentUser = user;
+        document.getElementById('loginScreen').classList.remove('active');
+        document.getElementById('appShell').classList.remove('hidden');
+        updateBioUI();
+        renderPeriodSelect();
+        renderAll();
+      }
+
+      function showLogin(triggerAutoBio) {
+        currentUser = null;
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginScreen').classList.add('active');
+        document.getElementById('loginError').classList.remove('show');
+        pinLocked = false;
+        clearPinInput();
+        updateBioUI();
+        if (triggerAutoBio && isBioEnabled() && (hasCapacitorBiometric() || isSecureForWebAuthn())) {
+          setTimeout(() => {
+            authenticateWithBiometric(true);
+          }, 350);
+        }
+      }
+
+      function calculatePeriod(period) {
+        const totalOmset = period.omset.reduce((acc, v) => acc + (Number(v) || 0), 0);
+        const totalPersen = period.omset.reduce((acc, v) => acc + (Number(v) || 0) * 0.1, 0);
+        const sewaTahun = Number(period.sewaTahun) || 0;
+        const sewaBulan = sewaTahun / 12;
+
+        let totalPengeluaran = 0;
+        let pengeluaranAlat = 0;
+        period.expenses.forEach(exp => {
+          const nom = Number(exp.nominal) || 0;
+          totalPengeluaran += nom;
+          if (isAlatExpense(exp.keterangan)) {
+            pengeluaranAlat += nom;
+          }
+        });
+        const pengeluaranBersama = totalPengeluaran - pengeluaranAlat;
+
+        let sisaBersih = 0;
+        let bagianAnda = 0;
+        let bagianBos = 0;
+        if (totalPersen > 0) {
+          sisaBersih = totalPersen - sewaBulan - pengeluaranBersama;
+          bagianAnda = sisaBersih / 2;
+          bagianBos = (sisaBersih / 2) - pengeluaranAlat;
+        }
+
+        const aktif = period.omset.map(v => Number(v) || 0).filter(v => v > 0);
+        const hariTerisi = aktif.length;
+        const rataRata = hariTerisi > 0 ? totalOmset / hariTerisi : 0;
+        const omsetMax = hariTerisi > 0 ? Math.max(...aktif) : 0;
+        const omsetMin = hariTerisi > 0 ? Math.min(...aktif) : 0;
+
+        return {
+          totalOmset, totalPersen, sewaTahun, sewaBulan,
+          totalPengeluaran, pengeluaranAlat, pengeluaranBersama,
+          sisaBersih, bagianAnda, bagianBos,
+          hariTerisi, rataRata, omsetMax, omsetMin
+        };
+      }
+
+      function renderCalculations() {
+        const period = getCurrentPeriod();
+        const calc = calculatePeriod(period);
+
+        document.getElementById('sumTotalOmset').textContent = formatRp(calc.totalOmset);
+        document.getElementById('sumTotalPersen').textContent = formatRp(calc.totalPersen);
+        document.getElementById('sumSewaBulan').textContent = formatRp(calc.sewaBulan);
+        document.getElementById('sumPengeluaranBersama').textContent = formatRp(calc.pengeluaranBersama);
+        document.getElementById('sumPengeluaranAlat').textContent = formatRp(calc.pengeluaranAlat);
+        document.getElementById('sumSisaBersih').textContent = formatRp(calc.sisaBersih);
+        document.getElementById('sumBagianAnda').textContent = formatRp(calc.bagianAnda);
+        document.getElementById('sumBagianBos').textContent = formatRp(calc.bagianBos);
+
+        document.getElementById('footTotalOmset').textContent = formatRp(calc.totalOmset);
+        document.getElementById('footTotalPersen').textContent = formatRp(calc.totalPersen);
+
+        document.getElementById('expTotalBersama').textContent = formatRp(calc.pengeluaranBersama);
+        document.getElementById('expTotalAlat').textContent = formatRp(calc.pengeluaranAlat);
+        document.getElementById('expTotalAll').textContent = formatRp(calc.totalPengeluaran);
+
+        document.getElementById('statAvg').textContent = formatRp(calc.rataRata);
+        document.getElementById('statDays').textContent = `${calc.hariTerisi} / 30`;
+        document.getElementById('statMax').textContent = formatRp(calc.omsetMax);
+        document.getElementById('statMin').textContent = formatRp(calc.omsetMin);
+
+        document.getElementById('sewaBulanPreview').textContent = formatRp(calc.sewaBulan);
+      }
+
+      function renderPeriodSelect() {
+        const sel = document.getElementById('periodSelect');
+        sel.innerHTML = '';
+        PERIOD_DEFS.forEach((def, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          const endDate = addDays(def.start, 29).iso;
+          opt.textContent = `${def.name} (${def.start} s/d ${endDate})`;
+          if (idx === state.activePeriodIndex) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderOmsetTable() {
+        const def = getCurrentDef();
+        const period = getCurrentPeriod();
+        const endDate = addDays(def.start, 29).iso;
+        document.getElementById('omsetRangeLabel').textContent = `${def.start} — ${endDate}`;
+
+        const tbody = document.getElementById('omsetTbody');
+        tbody.innerHTML = '';
+
+        for (let i = 0; i < 30; i++) {
+          const d = addDays(def.start, i);
+          const omsetVal = Number(period.omset[i]) || 0;
+
+          const tr = document.createElement('tr');
+          const tdNo = document.createElement('td');
+          tdNo.textContent = String(i + 1);
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'day-meta';
+          tdDate.innerHTML = `<strong>${d.iso}</strong><span class="day-name">${d.hari}</span>`;
+
+          const tdOmset = document.createElement('td');
+          tdOmset.className = 'num';
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.inputMode = 'numeric';
+          input.min = '0';
+          input.className = 'omset-input';
+          input.placeholder = '0';
+          input.value = omsetVal > 0 ? String(omsetVal) : '';
+          input.setAttribute('aria-label', `Omset hari ${i + 1} tanggal ${d.iso}`);
+
+          const tdPersen = document.createElement('td');
+          tdPersen.className = 'num';
+          tdPersen.style.fontWeight = '600';
+          tdPersen.textContent = formatRp(omsetVal * 0.1);
+
+          input.addEventListener('input', () => {
+            const val = Number(input.value) || 0;
+            period.omset[i] = val;
+            tdPersen.textContent = formatRp(val * 0.1);
+            renderCalculations();
+            saveState();
+          });
+
+          tdOmset.appendChild(input);
+          tr.appendChild(tdNo);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdOmset);
+          tr.appendChild(tdPersen);
+          tbody.appendChild(tr);
+        }
+      }
+
+      function renderExpenseList() {
+        const period = getCurrentPeriod();
+        const container = document.getElementById('expenseList');
+        container.innerHTML = '';
+
+        if (!period.expenses.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Belum ada catatan pengeluaran di periode ini. Tekan "+ Tambah Baris" untuk menambahkan.';
+          container.appendChild(empty);
+          return;
+        }
+
+        period.expenses.forEach((exp, idx) => {
+          const item = document.createElement('div');
+          item.className = 'expense-item';
+
+          const top = document.createElement('div');
+          top.className = 'expense-row-top';
+
+          const badge = document.createElement('span');
+          const updateBadge = () => {
+            if (isAlatExpense(exp.keterangan)) {
+              badge.className = 'badge badge-bos';
+              badge.textContent = 'Potong Bos';
+            } else {
+              badge.className = 'badge badge-bersama';
+              badge.textContent = 'Pengeluaran Bersama';
+            }
+          };
+          updateBadge();
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => {
+            period.expenses.splice(idx, 1);
+            renderExpenseList();
+            renderCalculations();
+            saveState();
+            showToast('Baris pengeluaran dihapus');
+          });
+
+          top.appendChild(badge);
+          top.appendChild(delBtn);
+
+          const fields = document.createElement('div');
+          fields.className = 'expense-fields';
+
+          const fDate = document.createElement('div');
+          const lDate = document.createElement('label');
+          lDate.className = 'field-label';
+          lDate.textContent = 'Tanggal';
+          const iDate = document.createElement('input');
+          iDate.type = 'date';
+          iDate.value = exp.tanggal || '';
+          iDate.addEventListener('change', () => {
+            exp.tanggal = iDate.value;
+            saveState();
+          });
+          fDate.appendChild(lDate);
+          fDate.appendChild(iDate);
+
+          const fKet = document.createElement('div');
+          const lKet = document.createElement('label');
+          lKet.className = 'field-label';
+          lKet.textContent = 'Keterangan';
+          const iKet = document.createElement('input');
+          iKet.type = 'text';
+          iKet.placeholder = 'Contoh: Listrik / Alat Alat / Sampah';
+          iKet.value = exp.keterangan || '';
+          iKet.addEventListener('input', () => {
+            exp.keterangan = iKet.value;
+            updateBadge();
+            renderCalculations();
+            saveState();
+          });
+          fKet.appendChild(lKet);
+          fKet.appendChild(iKet);
+
+          const fNom = document.createElement('div');
+          const lNom = document.createElement('label');
+          lNom.className = 'field-label';
+          lNom.textContent = 'Nominal (Rp)';
+          const iNom = document.createElement('input');
+          iNom.type = 'number';
+          iNom.inputMode = 'numeric';
+          iNom.min = '0';
+          iNom.placeholder = 'Kosong / 0';
+          iNom.value = (exp.nominal === '' || exp.nominal === null || exp.nominal === undefined) ? '' : String(exp.nominal);
+          iNom.addEventListener('input', () => {
+            exp.nominal = iNom.value === '' ? '' : (Number(iNom.value) || 0);
+            renderCalculations();
+            saveState();
+          });
+          fNom.appendChild(lNom);
+          fNom.appendChild(iNom);
+
+          fields.appendChild(fDate);
+          fields.appendChild(fKet);
+          fields.appendChild(fNom);
+
+          item.appendChild(top);
+          item.appendChild(fields);
+          container.appendChild(item);
+        });
+      }
+
+      function renderAll() {
+        const period = getCurrentPeriod();
+        document.getElementById('sewaTahunInput').value = String(period.sewaTahun);
+        renderOmsetTable();
+        renderExpenseList();
+        renderCalculations();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      let onConfirmCallback = null;
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = message;
+        onConfirmCallback = onConfirm;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.remove('open');
+        onConfirmCallback = null;
+      }
+
+      document.getElementById('modalCancel').addEventListener('click', closeConfirm);
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        if (typeof onConfirmCallback === 'function') onConfirmCallback();
+        closeConfirm();
+      });
+
+      document.getElementById('periodSelect').addEventListener('change', (e) => {
+        state.activePeriodIndex = Number(e.target.value) || 0;
+        saveState(false);
+        renderAll();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+
+      document.getElementById('btnAddExpense').addEventListener('click', () => {
+        const period = getCurrentPeriod();
+        period.expenses.push({ tanggal: '', keterangan: '', nominal: '' });
+        renderExpenseList();
+        renderCalculations();
+        saveState();
+        showToast('Baris pengeluaran ditambahkan');
+      });
+
+      document.getElementById('sewaTahunInput').addEventListener('input', (e) => {
+        const period = getCurrentPeriod();
+        period.sewaTahun = Number(e.target.value) || 0;
+        renderCalculations();
+        saveState();
+      });
+
+      document.getElementById('btnExport').addEventListener('click', () => {
+        try {
+          const dataStr = JSON.stringify(state, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().split('T')[0];
+          a.href = url;
+          a.download = `Rekapan_Harian30Hari_Backup_${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File backup JSON berhasil diunduh');
+        } catch (err) {
+          showToast('Gagal mengekspor data');
+        }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        try {
+          const def = getCurrentDef();
+          const period = getCurrentPeriod();
+          const lines = ['No,Tanggal,Hari,Omset,Persen 10%'];
+          for (let i = 0; i < 30; i++) {
+            const d = addDays(def.start, i);
+            const omsetVal = Number(period.omset[i]) || 0;
+            lines.push(`${i + 1},${d.iso},${d.hari},${omsetVal},${omsetVal * 0.1}`);
+          }
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const safeName = def.name.replace(/[^a-zA-Z0-9_-]+/g, '_');
+          a.href = url;
+          a.download = `Rekapan_${safeName}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File CSV berhasil diunduh');
+        } catch (err) {
+          showToast('Gagal mengekspor CSV');
+        }
+      });
+
+      const importInput = document.getElementById('importFileInput');
+      document.getElementById('btnImportTrigger').addEventListener('click', () => {
+        importInput.value = '';
+        importInput.click();
+      });
+
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !parsed.periods) {
+              showToast('Format file JSON tidak valid');
+              return;
+            }
+            openConfirm('Import Backup JSON', 'Data saat ini akan diganti dengan isi file backup. Lanjutkan?', () => {
+              state = parsed;
+              saveState(false);
+              renderPeriodSelect();
+              renderAll();
+              showToast('Data backup berhasil diimpor');
+            });
+          } catch (err) {
+            showToast('Gagal membaca file JSON');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        openConfirm('Reset Data Awal', 'Semua perubahan akan dihapus dan dikembalikan ke data awal. Lanjutkan?', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          loadState();
+          renderPeriodSelect();
+          renderAll();
+          showToast('Data dikembalikan ke awal');
+        });
+      });
+
+      // Event Keypad PIN Login
+      document.querySelectorAll('.pin-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (pinLocked) return;
+          const digit = btn.getAttribute('data-pin-key');
+          const action = btn.getAttribute('data-pin-action');
+          const errorEl = document.getElementById('loginError');
+
+          if (digit !== null) {
+            if (enteredPin.length < 6) {
+              enteredPin += digit;
+              errorEl.classList.remove('show');
+              renderPinDots();
+              if (enteredPin.length === loadPin().length) {
+                submitPin();
+              }
+            }
+          } else if (action === 'back') {
+            if (enteredPin.length > 0) {
+              enteredPin = enteredPin.slice(0, -1);
+              errorEl.classList.remove('show');
+              renderPinDots();
+            }
+          } else if (action === 'ok') {
+            submitPin();
+          }
+        });
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        clearSession();
+        showLogin(false);
+        showToast('Anda telah keluar');
+      });
+
+      const btnBioLogin = document.getElementById('btnBiometricLogin');
+      if (btnBioLogin) {
+        btnBioLogin.addEventListener('click', () => {
+          authenticateWithBiometric(false);
+        });
+      }
+
+      const btnEnableBio = document.getElementById('btnEnableBio');
+      if (btnEnableBio) {
+        btnEnableBio.addEventListener('click', () => {
+          registerBiometric();
+        });
+      }
+
+      const btnDisableBio = document.getElementById('btnDisableBio');
+      if (btnDisableBio) {
+        btnDisableBio.addEventListener('click', () => {
+          openConfirm('Nonaktifkan Sidik Jari', 'Login sidik jari akan dimatikan. Kamu tetap bisa masuk menggunakan PIN. Lanjutkan?', () => {
+            disableBiometric();
+          });
+        });
+      }
+
+      // Ubah PIN Login di tab Statistik & Data
+      document.getElementById('btnSavePin').addEventListener('click', () => {
+        const oldPinEl = document.getElementById('oldPinInput');
+        const newPinEl = document.getElementById('newPinInput');
+        const confirmPinEl = document.getElementById('confirmPinInput');
+
+        const oldVal = (oldPinEl.value || '').trim();
+        const newVal = (newPinEl.value || '').trim();
+        const confirmVal = (confirmPinEl.value || '').trim();
+        const currentPin = loadPin();
+
+        if (oldVal !== currentPin) {
+          showToast('PIN lama tidak sesuai');
+          return;
+        }
+        if (!/^\d{4,6}$/.test(newVal)) {
+          showToast('PIN baru harus 4–6 digit angka');
+          return;
+        }
+        if (newVal !== confirmVal) {
+          showToast('Konfirmasi PIN baru tidak cocok');
+          return;
+        }
+
+        savePin(newVal);
+        oldPinEl.value = '';
+        newPinEl.value = '';
+        confirmPinEl.value = '';
+        showToast('PIN login berhasil diperbarui');
+      });
+
+      // Inisialisasi
+      loadState();
+      renderPinDots();
+      updateBioUI();
+      const savedSession = getSavedSession();
+      if (savedSession && savedSession.role === 'admin') {
+        showApp(savedSession);
+      } else {
+        showLogin(true);
+      }
+    })();
+  </script>
+</body>
+</html>
