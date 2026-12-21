@@ -1005,7 +1005,7 @@
   </section>
 
   <!-- Aplikasi Utama -->
-  <div id="appShell" class="hidden">
+  <div id="appShell">
     <header>
       <div class="container">
         <div class="header-top">
@@ -1235,6 +1235,8 @@
   </div>
 
   <script>
+window.onerror = function(msg, url, line) { alert("JS Error baris " + line + ": " + msg); };
+
     (function () {
       'use strict';
 
