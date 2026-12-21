@@ -999,7 +999,7 @@
       </label>
 
       <div class="login-hint" style="text-align: center;">
-        <strong>PIN Default:</strong> 1234 (dapat diubah di dalam aplikasi)
+        PIN dapat diatur atau dimatikan di menu Pengaturan
       </div>
     </div>
   </section>
@@ -1198,7 +1198,8 @@
               <input type="password" id="confirmPinInput" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN baru">
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-block" id="btnSavePin">Simpan PIN Baru</button>
+          <button type="button" class="btn btn-primary btn-block" id="btnSavePin">Simpan PIN</button>
+          <button type="button" class="btn btn-danger btn-block hidden" id="btnDisablePin" style="margin-top:8px;">Matikan Kunci PIN</button>
         </div>
 
         <div class="card" id="biometricCard">
@@ -1365,6 +1366,10 @@
       }
 
       async function registerBiometric() {
+        if (!loadPin()) {
+          showToast('Buat PIN terlebih dahulu sebelum mengaktifkan sidik jari');
+          return;
+        }
         try {
           if (hasCapacitorBiometric()) {
             const bio = (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth);
@@ -1527,9 +1532,9 @@
           if (saved && /^\d{4,6}$/.test(saved)) {
             return saved;
           }
-          return DEFAULT_PIN;
+          return '';
         } catch (err) {
-          return DEFAULT_PIN;
+          return '';
         }
       }
 
@@ -1560,7 +1565,21 @@
         if (displayEl) {
           displayEl.classList.remove('state-success', 'state-error', 'shake');
         }
-        renderPinDots();
+        
+      const btnDisablePin = document.getElementById('btnDisablePin');
+      if (btnDisablePin) {
+        btnDisablePin.addEventListener('click', () => {
+          localStorage.removeItem(AUTH_PIN_KEY);
+          localStorage.removeItem(BIO_ENABLED_KEY);
+          localStorage.removeItem(BIO_CRED_ID_KEY);
+          if (typeof updateBioUI === 'function') updateBioUI();
+          btnDisablePin.classList.add('hidden');
+          showToast('Kunci PIN & Sidik Jari dimatikan');
+        });
+      }
+      if (loadPin() && btnDisablePin) btnDisablePin.classList.remove('hidden');
+
+      renderPinDots();
       }
 
       function submitPin() {
@@ -1652,6 +1671,16 @@
       }
 
       function showLogin(triggerAutoBio) {
+        if (!loadPin()) {
+          if (typeof showApp === 'function') showApp();
+          else if (typeof openApp === 'function') openApp();
+          else if (typeof enterApp === 'function') enterApp();
+          else {
+            const loginEl = document.getElementById('loginScreen') || document.querySelector('.login-screen');
+            if (loginEl) loginEl.classList.add('hidden');
+          }
+          return;
+        }
         currentUser = null;
         document.getElementById('appShell').classList.add('hidden');
         document.getElementById('loginScreen').classList.add('active');
@@ -2139,7 +2168,7 @@
         const confirmVal = (confirmPinEl.value || '').trim();
         const currentPin = loadPin();
 
-        if (oldVal !== currentPin) {
+        if (currentPin && oldVal !== currentPin) {
           showToast('PIN lama tidak sesuai');
           return;
         }
@@ -2156,7 +2185,7 @@
         oldPinEl.value = '';
         newPinEl.value = '';
         confirmPinEl.value = '';
-        showToast('PIN login berhasil diperbarui');
+        showToast('PIN login berhasil disimpan'); if (document.getElementById('btnDisablePin')) document.getElementById('btnDisablePin').classList.remove('hidden');
       });
 
       // Inisialisasi
