@@ -1300,7 +1300,7 @@
       }
 
       function hasCapacitorBiometric() {
-        return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BiometricAuth);
+        return !!(window.Capacitor && window.Capacitor.Plugins && (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth));
       }
 
       function isSecureForWebAuthn() {
@@ -1367,7 +1367,7 @@
       async function registerBiometric() {
         try {
           if (hasCapacitorBiometric()) {
-            const bio = window.Capacitor.Plugins.BiometricAuth;
+            const bio = (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth);
             if (typeof bio.checkBiometry === 'function') {
               const info = await bio.checkBiometry();
               if (info && info.isAvailable === false) {
@@ -1451,7 +1451,7 @@
         bioPromptInFlight = true;
         try {
           if (hasCapacitorBiometric()) {
-            const bio = window.Capacitor.Plugins.BiometricAuth;
+            const bio = (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth);
             await bio.authenticate({
               reason: 'Gunakan sidik jari untuk membuka Rekapan Harian',
               title: 'Login Sidik Jari',
