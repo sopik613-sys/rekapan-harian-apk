@@ -949,7 +949,7 @@
 </head>
 <body>
   <!-- Halaman Login -->
-  <section id="loginScreen" class="login-screen active" aria-label="Halaman Login">
+  <section id="loginScreen" class="login-screen" aria-label="Halaman Login">
     <div class="login-card">
       <div class="login-brand">
         <div class="login-icon">Rp</div>
@@ -2190,7 +2190,7 @@
       if (savedSession && savedSession.role === 'admin') {
         showApp(savedSession);
       } else {
-        showLogin(true);
+        if (!loadPin()) { showApp({ username: "admin", role: "admin" }); } else { showLogin(true); }
       }
     })();
   </script>
