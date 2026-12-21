@@ -1377,7 +1377,7 @@
             }
             await bio.authenticate({
               reason: 'Konfirmasi sidik jari untuk mengaktifkan login biometrik',
-              title: 'Sinkronisasi Sidik Jari',
+              androidTitle: 'Sinkronisasi Sidik Jari',
               allowDeviceCredential: true
             });
             localStorage.setItem(BIO_ENABLED_KEY, '1');
@@ -1439,7 +1439,7 @@
           }
         } catch (err) {
           console.warn('Biometric register cancelled/failed:', err);
-          showToast('Sidik jari dibatalkan atau belum didukung');
+          showToast('Error: ' + (err && (err.message || err.code || err) || 'dibatalkan'));
         }
       }
 
@@ -1454,7 +1454,7 @@
             const bio = (window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth);
             await bio.authenticate({
               reason: 'Gunakan sidik jari untuk membuka Rekapan Harian',
-              title: 'Login Sidik Jari',
+              androidTitle: 'Login Sidik Jari',
               allowDeviceCredential: true
             });
             const user = { username: 'admin', role: 'admin' };
