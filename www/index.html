@@ -1235,7 +1235,6 @@
   </div>
 
   <script>
-window.onerror = function(msg, url, line) { alert("JS Error baris " + line + ": " + msg); };
 
     (function () {
       'use strict';
@@ -2088,7 +2087,7 @@ window.onerror = function(msg, url, line) { alert("JS Error baris " + line + ": 
       document.getElementById('btnReset').addEventListener('click', () => {
         openConfirm('Reset Data Awal', 'Semua perubahan akan dihapus dan dikembalikan ke data awal. Lanjutkan?', () => {
           localStorage.removeItem(STORAGE_KEY);
-          loadState();
+          // loadState();
           renderPeriodSelect();
           renderAll();
           showToast('Data dikembalikan ke awal');
@@ -2185,7 +2184,7 @@ window.onerror = function(msg, url, line) { alert("JS Error baris " + line + ": 
       });
 
       // Inisialisasi
-      loadState();
+      // loadState();
       renderPinDots();
       updateBioUI();
       const savedSession = getSavedSession();
