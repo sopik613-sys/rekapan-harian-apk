@@ -1672,13 +1672,7 @@
 
       function showLogin(triggerAutoBio) {
         if (!loadPin()) {
-          if (typeof showApp === 'function') showApp();
-          else if (typeof openApp === 'function') openApp();
-          else if (typeof enterApp === 'function') enterApp();
-          else {
-            const loginEl = document.getElementById('loginScreen') || document.querySelector('.login-screen');
-            if (loginEl) loginEl.classList.add('hidden');
-          }
+          showApp({ username: 'admin', role: 'admin' });
           return;
         }
         currentUser = null;
