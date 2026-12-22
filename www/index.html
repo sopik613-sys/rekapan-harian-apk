@@ -4756,7 +4756,8 @@
               path: filename,
               data: content,
               directory: 'DOCUMENTS',
-              encoding: 'utf8'
+              encoding: 'utf8',
+              recursive: true
             });
             showToast('Tersimpan: Documents/' + filename);
             if (Share && typeof Share.share === 'function' && res && res.uri) {
