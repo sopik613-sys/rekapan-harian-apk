@@ -5188,11 +5188,6 @@
           return;
         }
         const period = getCurrentPeriod();
-          sewaPromptDismissed = false;
-          afterSetSewaCallback = () => openOmsetModal(defaultDayIdx);
-          openSetSewaModal(false);
-          return;
-        }
         let targetIdx = (typeof defaultDayIdx === 'number') ? defaultDayIdx : -1;
 
         if (targetIdx < 0) {
@@ -5459,9 +5454,6 @@
       const setSewaModalLater = document.getElementById('setSewaModalLater');
       if (setSewaModalLater) {
         setSewaModalLater.addEventListener('click', () => {
-          const canceledName = pendingNewCycle ? pendingNewCycle.name : '';
-          pendingNewCycle = null;
-          afterSetSewaCallback = null;
           const hadPending = !!pendingNewCycle;
           const canceledName = pendingNewCycle ? pendingNewCycle.name : '';
           pendingNewCycle = null;
@@ -5470,6 +5462,8 @@
           closeSetSewaModal();
           if (hadPending) {
             openConfirm('Siklus Dibatalkan', 'Siklus "' + canceledName + '" tidak jadi disimpan karena sewa ruko belum diatur.', () => {});
+          }
+        });
           }
           if (hadPending) {
             openConfirm('Siklus Dibatalkan', 'Siklus "' + canceledName + '" tidak jadi disimpan karena sewa ruko belum diatur.', () => {});
@@ -5864,74 +5858,6 @@
       <button type="button" class="btn btn-primary btn-block" onclick="closeCycleSuccessModal()">OK</button>
     </div>
   </div>
-
-  <script>
-    function syncHeaderCycleLabel() {
-      const el = document.getElementById('headerCycleLabel');
-      const sel = document.getElementById('periodSelect');
-      const opt = sel.options[sel.selectedIndex];
-        el.textContent = 'Siklus';
-      } else {
-        el.textContent = opt.textContent.split('•')[0].trim();
-      }
-    }
-
-    function openCyclePickerModal() {
-      const sel = document.getElementById('periodSelect');
-      const list = document.getElementById('cyclePickerList');
-      const modal = document.getElementById('cyclePickerModal');
-      list.innerHTML = '';
-
-      if (sel.options.length === 0 || (sel.options.length === 1 && sel.options[0].value === '-1')) {
-        list.innerHTML = '<div class="empty-state">Belum ada siklus. Tambah di menu Pengaturan &gt; Siklus &amp; Sewa.</div>';
-      } else {
-        Array.from(sel.options).forEach(opt => {
-          const isActive = opt.value === sel.value;
-          const parts = opt.textContent.split('•');
-          const title = (parts[0] || opt.textContent).trim();
-          const sub = (parts[1] || '').trim();
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'cycle-picker-item' + (isActive ? ' active' : '');
-          btn.innerHTML = '<span><span class="cycle-picker-item-title">' + title + '</span>' +
-                          (sub ? '<span class="cycle-picker-item-sub">' + sub + '</span>' : '') +
-                          '</span>' + (isActive ? '<span class="cycle-picker-badge">Aktif</span>' : '');
-          btn.addEventListener('click', () => {
-              sel.value = opt.value;
-              sel.dispatchEvent(new Event('change'));
-              syncHeaderCycleLabel();
-              closeCyclePickerModal();
-              const txt = document.getElementById('cycleSuccessText');
-              if (txt) txt.textContent = 'Sekarang menampilkan siklus ' + title + (sub ? ' (' + sub + ')' : '') + '.';
-              const sModal = document.getElementById('cycleSuccessModal');
-              if (sModal) sModal.classList.add('open');
-            } else {
-              closeCyclePickerModal();
-            }
-          });
-          list.appendChild(btn);
-        });
-      }
-      modal.classList.add('open');
-    }
-
-    function closeCyclePickerModal() {
-      const m = document.getElementById('cyclePickerModal');
-      if (m) m.classList.remove('open');
-    }
-
-    function closeCycleSuccessModal() {
-      const m = document.getElementById('cycleSuccessModal');
-      if (m) m.classList.remove('open');
-    }
-
-    // Sinkronkan label header saat halaman dimuat dan saat dropdown berubah
-    setTimeout(syncHeaderCycleLabel, 250);
-    setInterval(syncHeaderCycleLabel, 1200);
-  </script>
-
-
   <script>
     (function () {
       const btn = document.getElementById('btnHeaderCycle');
@@ -5943,12 +5869,20 @@
 
       function syncLabel() {
         const sel = document.getElementById('periodSelect');
+        if (!label || !sel) return;
         const opt = sel.options[sel.selectedIndex];
+        if (!opt || opt.value === '-1') {
+          label.textContent = 'Siklus';
+        } else {
+          label.textContent = opt.textContent.split('•')[0].trim();
+        }
       }
 
       window.openCyclePickerModal = function () {
         const sel = document.getElementById('periodSelect');
+        if (!modal || !list) return;
         list.innerHTML = '';
+        if (!sel || sel.options.length === 0 || (sel.options.length === 1 && sel.options[0].value === '-1')) {
           list.innerHTML = '<div class="empty-state">Belum ada siklus. Tambah di menu Pengaturan &gt; Siklus &amp; Sewa.</div>';
         } else {
           Array.from(sel.options).forEach(opt => {
@@ -5964,6 +5898,7 @@
               (isActive ? '<span class="cycle-picker-badge">Aktif</span>' : '');
             item.addEventListener('click', function () {
               modal.classList.remove('open');
+              if (!isActive) {
                 sel.value = opt.value;
                 sel.dispatchEvent(new Event('change', { bubbles: true }));
                 syncLabel();
