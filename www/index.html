@@ -4747,19 +4747,36 @@
 
       async function shareOrDownloadFile(content, filename, mimeType, successMsg) {
         try {
-          const blob = new Blob([content], { type: mimeType });
-          const file = new File([blob], filename, { type: mimeType });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              files: [file],
-              title: filename
+          const cap = window.Capacitor;
+          const Filesystem = cap && cap.Plugins && cap.Plugins.Filesystem;
+          const Share = cap && cap.Plugins && cap.Plugins.Share;
+
+          if (Filesystem && typeof Filesystem.writeFile === 'function') {
+            const res = await Filesystem.writeFile({
+              path: filename,
+              data: content,
+              directory: 'DOCUMENTS',
+              encoding: 'utf8'
             });
-            showToast(successMsg);
+            showToast('Tersimpan: Documents/' + filename);
+            if (Share && typeof Share.share === 'function' && res && res.uri) {
+              try {
+                await Share.share({
+                  title: filename,
+                  url: res.uri,
+                  dialogTitle: 'Simpan atau Bagikan File'
+                });
+              } catch (e) {}
+            }
             return;
           }
-        } catch (e) {
-          if (e && e.name === 'AbortError') return;
+        } catch (err) {
+          console.warn('Native export error:', err);
+          showToast('Gagal simpan file: ' + (err && err.message ? err.message : 'izin ditolak'));
+          return;
         }
+
+        // Fallback untuk browser biasa
         try {
           const blob = new Blob([content], { type: mimeType });
           const url = URL.createObjectURL(blob);
@@ -4771,14 +4788,8 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
           showToast(successMsg);
-        } catch (err) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(content).then(() => {
-              showToast('Backup disalin ke clipboard!');
-            }).catch(() => showToast('Gagal mengekspor data'));
-          } else {
-            showToast('Gagal mengekspor data');
-          }
+        } catch (e) {
+          showToast('Gagal mengekspor data');
         }
       }
 
