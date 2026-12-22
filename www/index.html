@@ -5108,6 +5108,9 @@
         });
       }
 
+      let pendingNewCycle = null;
+      let afterSetSewaCallback = null;
+
       const btnAddCycle = document.getElementById('btnAddCycle');
       if (btnAddCycle) {
         btnAddCycle.addEventListener('click', () => {
@@ -5121,20 +5124,10 @@
             return;
           }
 
-          const newIdx = state.cycles.length;
-          state.cycles.push({ name, start });
-          state.periods[newIdx] = createEmptyPeriod();
-          state.activePeriodIndex = newIdx;
-
-          nameInput.value = '';
-          startInput.value = '';
-          activeOmsetDayIdx = 0;
-          saveState();
-          renderPeriodSelect();
-          renderAll();
-          showToast(`Siklus "${name}" (${start}) aktif & tersinkron`);
+          pendingNewCycle = { name, start, fromSettings: true };
+          afterSetSewaCallback = null;
           sewaPromptDismissed = false;
-          openSetSewaModal();
+          openSetSewaModal(true);
         });
       }
 
@@ -5187,7 +5180,19 @@
           openSetCycleModal(() => openOmsetModal(defaultDayIdx));
           return;
         }
+        const _curPeriod = getCurrentPeriod();
+        if (!_curPeriod.sewaTahun || Number(_curPeriod.sewaTahun) <= 0) {
+          sewaPromptDismissed = false;
+          afterSetSewaCallback = () => openOmsetModal(defaultDayIdx);
+          openSetSewaModal(false);
+          return;
+        }
         const period = getCurrentPeriod();
+          sewaPromptDismissed = false;
+          afterSetSewaCallback = () => openOmsetModal(defaultDayIdx);
+          openSetSewaModal(false);
+          return;
+        }
         let targetIdx = (typeof defaultDayIdx === 'number') ? defaultDayIdx : -1;
 
         if (targetIdx < 0) {
@@ -5402,18 +5407,11 @@
             showToast('Pilih tanggal mulai siklus terlebih dahulu');
             return;
           }
-          const newIdx = state.cycles.length;
-          state.cycles.push({ name, start });
-          state.periods[newIdx] = createEmptyPeriod();
-          state.activePeriodIndex = newIdx;
-          activeOmsetDayIdx = 0;
-          saveState();
-          renderPeriodSelect();
-          renderAll();
-          const cb = afterSetCycleCallback;
+          pendingNewCycle = { name, start, fromSettings: false };
+          afterSetSewaCallback = afterSetCycleCallback;
           closeSetCycleModal();
-          showToast(`Siklus "${name}" (${start}) aktif`);
-          if (typeof cb === 'function') cb();
+          sewaPromptDismissed = false;
+          openSetSewaModal(true);
         });
       }
 
@@ -5424,12 +5422,21 @@
       const setSewaModalBulanPreview = document.getElementById('setSewaModalBulanPreview');
       let sewaPromptDismissed = false;
 
-      function openSetSewaModal() {
-        if (!hasActiveCycle() || !setSewaModal) return;
-        const period = getCurrentPeriod();
-        setSewaModalInput.value = period.sewaTahun > 0 ? formatNumberDots(period.sewaTahun) : '';
+      function openSetSewaModal(isForNewCycle) {
+        if (!setSewaModal) return;
+        if (!isForNewCycle && !hasActiveCycle()) return;
+        const titleEl = document.getElementById('setSewaModalTitle');
+        const btnLater = document.getElementById('setSewaModalLater');
+        if (titleEl) {
+          titleEl.textContent = pendingNewCycle ? 'Atur Sewa Ruko untuk Siklus Baru' : 'Atur Sewa Ruko Dulu';
+        }
+        if (btnLater) {
+          btnLater.textContent = pendingNewCycle ? 'Batal' : 'Nanti';
+        }
+        const currentSewa = pendingNewCycle ? 0 : (Number(getCurrentPeriod().sewaTahun) || 0);
+        setSewaModalInput.value = currentSewa > 0 ? formatNumberDots(currentSewa) : '';
         if (setSewaModalBulanPreview) {
-          setSewaModalBulanPreview.textContent = formatRp((Number(period.sewaTahun) || 0) / 12);
+          setSewaModalBulanPreview.textContent = formatRp(currentSewa / 12);
         }
         setSewaModal.classList.add('open');
         setTimeout(() => setSewaModalInput.focus(), 120);
@@ -5452,8 +5459,21 @@
       const setSewaModalLater = document.getElementById('setSewaModalLater');
       if (setSewaModalLater) {
         setSewaModalLater.addEventListener('click', () => {
+          const canceledName = pendingNewCycle ? pendingNewCycle.name : '';
+          pendingNewCycle = null;
+          afterSetSewaCallback = null;
+          const hadPending = !!pendingNewCycle;
+          const canceledName = pendingNewCycle ? pendingNewCycle.name : '';
+          pendingNewCycle = null;
+          afterSetSewaCallback = null;
           sewaPromptDismissed = true;
           closeSetSewaModal();
+          if (hadPending) {
+            openConfirm('Siklus Dibatalkan', 'Siklus "' + canceledName + '" tidak jadi disimpan karena sewa ruko belum diatur.', () => {});
+          }
+          if (hadPending) {
+            openConfirm('Siklus Dibatalkan', 'Siklus "' + canceledName + '" tidak jadi disimpan karena sewa ruko belum diatur.', () => {});
+          }
         });
       }
 
@@ -5465,12 +5485,36 @@
             showToast('Masukkan nominal sewa ruko per tahun');
             return;
           }
-          const period = getCurrentPeriod();
-          period.sewaTahun = val;
+          let msg = 'Sewa ruko berhasil disimpan: ' + formatRp(val) + '/thn';
+          if (pendingNewCycle) {
+            const pCycle = pendingNewCycle;
+            pendingNewCycle = null;
+            const newIdx = state.cycles.length;
+            state.cycles.push({ name: pCycle.name, start: pCycle.start });
+            const newPeriod = createEmptyPeriod();
+            newPeriod.sewaTahun = val;
+            state.periods[newIdx] = newPeriod;
+            state.activePeriodIndex = newIdx;
+            activeOmsetDayIdx = 0;
+            if (pCycle.fromSettings) {
+              const nameInput = document.getElementById('newCycleName');
+              const startInput = document.getElementById('newCycleStart');
+              if (nameInput) nameInput.value = '';
+              if (startInput) startInput.value = '';
+            }
+            msg = 'Siklus "' + pCycle.name + '" & sewa ruko tersimpan!';
+          } else {
+            const period = getCurrentPeriod();
+            period.sewaTahun = val;
+          }
           saveState();
+          renderPeriodSelect();
           renderAll();
+          const cb = afterSetSewaCallback;
+          afterSetSewaCallback = null;
           closeSetSewaModal();
-          showToast('Sewa ruko berhasil disimpan: ' + formatRp(val) + '/thn');
+          showToast(msg);
+          if (typeof cb === 'function') cb();
         });
       }
 
