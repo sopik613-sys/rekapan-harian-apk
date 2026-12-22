@@ -2913,8 +2913,9 @@
               <div class="value" id="sumTotalPersen">Rp0</div>
             </div>
             <div class="stat-card">
-              <span class="label">Sewa / Bulan</span>
+              <span class="label">Sewa / Hari</span>
               <div class="value" id="sumSewaBulan">Rp0</div>
+              <div class="sub-note" id="sumSewaTerpakaiNote">Terpakai: Rp0</div>
             </div>
             <div class="stat-card">
               <span class="label">Biaya Bersama</span>
@@ -4146,6 +4147,7 @@
         const totalPersen = period.omset.reduce((acc, v) => acc + (Number(v) || 0) * 0.1, 0);
         const sewaTahun = Number(period.sewaTahun) || 0;
         const sewaBulan = sewaTahun / 12;
+        const sewaHari = sewaBulan / 30;
 
         let totalPengeluaran = 0;
         let pengeluaranAlat = 0;
@@ -4158,23 +4160,25 @@
         });
         const pengeluaranBersama = totalPengeluaran - pengeluaranAlat;
 
+        const aktif = period.omset.map(v => Number(v) || 0).filter(v => v > 0);
+        const hariTerisi = aktif.length;
+        const sewaTerpakai = sewaHari * hariTerisi;
+
         let sisaBersih = 0;
         let bagianAnda = 0;
         let bagianBos = 0;
-        if (totalPersen > 0) {
-          sisaBersih = totalPersen - sewaBulan - pengeluaranBersama;
+        if (hariTerisi > 0) {
+          sisaBersih = totalPersen - sewaTerpakai - pengeluaranBersama;
           bagianAnda = sisaBersih / 2;
           bagianBos = (sisaBersih / 2) - pengeluaranAlat;
         }
 
-        const aktif = period.omset.map(v => Number(v) || 0).filter(v => v > 0);
-        const hariTerisi = aktif.length;
         const rataRata = hariTerisi > 0 ? totalOmset / hariTerisi : 0;
         const omsetMax = hariTerisi > 0 ? Math.max(...aktif) : 0;
         const omsetMin = hariTerisi > 0 ? Math.min(...aktif) : 0;
 
         return {
-          totalOmset, totalPersen, sewaTahun, sewaBulan,
+          totalOmset, totalPersen, sewaTahun, sewaBulan, sewaHari, sewaTerpakai,
           totalPengeluaran, pengeluaranAlat, pengeluaranBersama,
           sisaBersih, bagianAnda, bagianBos,
           hariTerisi, rataRata, omsetMax, omsetMin
@@ -4187,7 +4191,9 @@
 
         document.getElementById('sumTotalOmset').textContent = formatRp(calc.totalOmset);
         document.getElementById('sumTotalPersen').textContent = formatRp(calc.totalPersen);
-        document.getElementById('sumSewaBulan').textContent = formatRp(calc.sewaBulan);
+        document.getElementById('sumSewaBulan').textContent = formatRp(calc.sewaHari);
+        const _sewaNote = document.getElementById('sumSewaTerpakaiNote');
+        if (_sewaNote) _sewaNote.textContent = 'Terpakai: ' + formatRp(calc.sewaTerpakai);
         document.getElementById('sumPengeluaranBersama').textContent = formatRp(calc.pengeluaranBersama);
         document.getElementById('sumPengeluaranAlat').textContent = formatRp(calc.pengeluaranAlat);
         document.getElementById('sumSisaBersih').textContent = formatRp(calc.sisaBersih);
@@ -4273,11 +4279,16 @@
           const val = Number(period.omset[i]) || 0;
           if (val > 0) {
             const d = addDays(def.start, i);
+            const dayBersama = period.expenses
+              .filter(e => e.tanggal === d.iso && !isAlatExpense(e.keterangan))
+              .reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+            const dayBersih = (val * 0.1) - calc.sewaHari - dayBersama;
+            const dayAnda = dayBersih / 2;
             items.push({
               type: 'omset',
               sortDate: d.iso,
               title: `Omset Hari ${i + 1}`,
-              sub: `${formatShortDateId(d.iso)} • ${d.hari}`,
+              sub: `${formatShortDateId(d.iso)} • Bersih ${formatRp(dayBersih)} (Anda: ${formatRp(dayAnda)})`,
               amount: val,
               idx: i
             });
