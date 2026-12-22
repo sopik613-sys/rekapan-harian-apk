@@ -3,27 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Rekapan Harian 30 Hari</title>
+  <title>Rekapan Harian</title>
   <style>
     :root {
-      --navy: #1b365d;
-      --navy-dark: #122542;
-      --navy-light: #2c5282;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #0d5c55;
+      --primary-light: #14b8a6;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
       --text: #0f172a;
+      --text-secondary: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
       --input-border: #cbd5e1;
-      --teal-bg: #e6fffa;
-      --teal-border: #81e6d9;
-      --teal-text: #0f766e;
-      --amber-bg: #fef3c7;
-      --amber-text: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #b45309;
       --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
     }
 
     *, *::before, *::after {
@@ -42,11 +48,12 @@
 
     body {
       margin: 0;
-      padding: 0 0 calc(40px + env(safe-area-inset-bottom));
+      padding: 0 0 calc(88px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, a, input, select, textarea, label {
@@ -55,13 +62,14 @@
 
     input, select, textarea {
       font-size: 16px !important; /* Mencegah auto-zoom di iOS & Android */
+      font-family: inherit;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Halaman Login - Tersembunyi default */
+    /* Halaman Login - Modern Minimalis Light */
     .login-screen {
       display: none !important;
       position: fixed;
@@ -70,8 +78,11 @@
       align-items: center;
       justify-content: center;
       overflow-y: auto;
-      padding: calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
-      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 55%, #334155 100%);
+      padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.14), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.10), transparent 45%),
+        var(--bg);
     }
 
     .login-screen.active {
@@ -80,42 +91,45 @@
 
     .login-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 26px 22px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 24px 24px;
+      box-shadow: var(--shadow-lg);
     }
 
     .login-brand {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .login-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
-      box-shadow: 0 6px 14px rgba(27, 54, 93, 0.25);
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
     }
 
     .login-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      color: var(--navy);
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .login-subtitle {
-      margin: 4px 0 0;
+      margin: 6px 0 0;
       font-size: 13px;
       color: var(--muted);
     }
@@ -127,50 +141,52 @@
     .login-field label {
       display: block;
       font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }
 
     .login-field input {
       width: 100%;
-      padding: 11px 12px;
+      padding: 12px 14px;
       color: var(--text);
-      background: #f8fafc;
-      border: 1px solid var(--input-border);
-      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .login-field input:focus {
-      background: #ffffff;
-      border-color: var(--navy-light);
-      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.16);
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     .login-remember {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 4px 0 16px;
+      margin: 6px 0 16px;
       font-size: 13px;
-      color: #475569;
+      color: var(--text-secondary);
       cursor: pointer;
     }
 
     .login-remember input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: var(--navy);
+      accent-color: var(--primary);
       cursor: pointer;
     }
 
     .login-error {
       display: none;
       margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
       background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
       color: var(--danger);
       font-size: 13px;
       font-weight: 600;
@@ -184,16 +200,12 @@
     .login-hint {
       margin-top: 16px;
       padding: 10px 12px;
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
       color: var(--muted);
       line-height: 1.5;
-    }
-
-    .login-hint strong {
-      color: var(--navy);
     }
 
     /* PIN Login Styles */
@@ -202,28 +214,28 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin: 14px 0 18px;
+      margin: 16px 0 20px;
       min-height: 24px;
     }
 
     .pin-dot {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 2px solid #94a3b8;
+      border: 2px solid #cbd5e1;
       background: transparent;
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     .pin-dot.filled {
-      background: var(--navy);
-      border-color: var(--navy);
-      transform: scale(1.1);
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.12);
     }
 
     .pin-display.state-success .pin-dot.filled {
-      background: var(--teal-text);
-      border-color: var(--teal-text);
+      background: #10b981;
+      border-color: #10b981;
     }
 
     .pin-display.state-error .pin-dot.filled {
@@ -246,18 +258,22 @@
     .pin-keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 280px;
-      margin: 0 auto 14px;
+      gap: 12px;
+      max-width: 264px;
+      margin: 0 auto 16px;
+    }
+
+    .pin-key-spacer {
+      height: 58px;
     }
 
     .pin-key {
-      height: 54px;
+      height: 58px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #f8fafc;
-      color: var(--navy);
-      font-size: 22px;
+      border-radius: 18px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 23px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -265,29 +281,36 @@
       justify-content: center;
       user-select: none;
       -webkit-user-select: none;
-      transition: background-color 0.12s ease, transform 0.08s ease;
+      transition: background-color 0.12s ease, transform 0.08s ease, border-color 0.12s ease;
     }
 
     .pin-key:active {
-      background: #e2e8f0;
+      background: var(--surface-muted);
+      border-color: var(--input-border);
       transform: scale(0.95);
     }
 
     .pin-key.action-del {
-      background: #f1f5f9;
-      color: #475569;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
       font-size: 20px;
+    }
+
+    .pin-key.action-del:active {
+      background: var(--surface-muted);
     }
 
     .pin-key.action-ok {
-      background: var(--navy);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--navy);
+      border-color: var(--primary);
       font-size: 20px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
     }
 
     .pin-key.action-ok:active {
-      background: var(--navy-dark);
+      background: var(--primary-dark);
     }
 
     /* Biometric / Fingerprint Login Styles */
@@ -303,12 +326,12 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      max-width: 280px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--navy-light);
-      background: #f0f9ff;
-      color: var(--navy);
+      max-width: 276px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -316,45 +339,47 @@
     }
 
     .btn-biometric:active {
-      background: #e0f2fe;
+      background: #ccfbf1;
       transform: scale(0.98);
     }
 
     .btn-biometric svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
     }
 
     .bio-status-box {
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.5;
       margin-bottom: 12px;
       border: 1px solid var(--border);
-      background: #f8fafc;
-      color: #334155;
+      background: var(--bg);
+      color: var(--text-secondary);
     }
 
     .bio-status-box.active {
-      background: var(--teal-bg);
-      border-color: var(--teal-border);
-      color: var(--teal-text);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-dark);
     }
 
     .bio-status-box.warn {
       background: var(--amber-bg);
-      border-color: #fcd34d;
+      border-color: var(--amber-border);
       color: var(--amber-text);
     }
 
-    /* Header Sticky */
+    /* Header Sticky - Clean White Minimalis */
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
       padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 14px calc(12px + env(safe-area-inset-left));
-      box-shadow: 0 2px 10px rgba(27, 54, 93, 0.25);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -365,7 +390,7 @@
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 0 calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));
+      padding: 0 calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
     }
 
     .header-top {
@@ -373,7 +398,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -381,7 +406,8 @@
       margin: 0;
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .header-actions {
@@ -397,8 +423,9 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #ffffff;
-      color: var(--navy);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
       white-space: nowrap;
     }
 
@@ -407,49 +434,41 @@
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
+      background: var(--surface-muted);
+      color: var(--muted);
       white-space: nowrap;
-    }
-
-    .btn-logout {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-logout:active {
-      transform: scale(0.97);
     }
 
     .period-picker label {
       display: block;
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 4px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .period-picker select {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--navy);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
       font-weight: 700;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .period-picker select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     /* Ringkasan Atas */
     .summary-section {
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .summary-grid {
@@ -461,66 +480,70 @@
     @media (min-width: 640px) {
       .summary-grid {
         grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
       }
     }
 
     .stat-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      box-shadow: var(--shadow);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
     }
 
     .stat-card .label {
       font-size: 11px;
       color: var(--muted);
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: block;
     }
 
     .stat-card .value {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text);
+      letter-spacing: -0.02em;
       word-break: break-word;
       font-variant-numeric: tabular-nums;
     }
 
     .stat-card.highlight {
-      background: var(--teal-bg);
-      border-color: var(--teal-border);
+      background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.18);
     }
 
     .stat-card.highlight .label {
-      color: var(--teal-text);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .stat-card.highlight .value {
-      color: #0d5c55;
-      font-size: 16px;
+      color: #ffffff;
+      font-size: 18px;
     }
 
     .sub-note {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .stat-card.highlight .sub-note {
-      color: var(--teal-text);
-      opacity: 0.9;
+      color: rgba(255, 255, 255, 0.8);
     }
 
-    /* Navigasi Tab */
+    /* Navigasi Tab - Segmented Pill */
     .tabs {
       display: flex;
       gap: 6px;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
-      margin: 16px 0 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      margin: 18px 0 14px;
     }
 
     .tab-btn {
@@ -529,18 +552,18 @@
       background: transparent;
       color: var(--muted);
       font-size: 13px;
-      font-weight: 600;
-      padding: 10px 6px;
-      border-radius: 9px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
     }
 
     .tab-btn.active {
-      background: var(--card);
-      color: var(--navy);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     .tab-panel {
@@ -553,11 +576,11 @@
 
     /* Card Konten */
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 14px;
     }
 
@@ -566,15 +589,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .card-title {
       margin: 0;
       font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     /* Tabel Omset - Pas 100% Lebar Layar HP tanpa Scroll Horizontal */
@@ -582,6 +606,8 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
     }
 
     table {
@@ -593,12 +619,15 @@
     }
 
     th {
-      background: #f8fafc;
-      color: var(--navy);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       text-align: left;
-      padding: 9px 4px;
-      border-bottom: 2px solid var(--border);
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
       word-wrap: break-word;
     }
 
@@ -607,10 +636,14 @@
     }
 
     td {
-      padding: 6px 4px;
+      padding: 7px 6px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
       word-wrap: break-word;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfc;
     }
 
     tr:last-child td {
@@ -619,7 +652,7 @@
 
     .day-meta {
       font-size: 12px;
-      line-height: 1.25;
+      line-height: 1.3;
       overflow: hidden;
     }
 
@@ -634,317 +667,1364 @@
     input[type="date"],
     input[type="password"] {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       color: var(--text);
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--input-border);
-      border-radius: 8px;
+      border-radius: 10px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus {
-      border-color: var(--navy-light);
-      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
-    }
-
-    input:disabled {
-      background: #f1f5f9 !important;
-      color: #475569 !important;
-      cursor: not-allowed;
-      opacity: 0.9;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     .omset-input {
       width: 100%;
       min-width: 0;
-      padding: 7px 6px !important;
+      padding: 8px 8px !important;
       text-align: right;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
+      background: var(--bg) !important;
+      border-color: var(--border) !important;
+    }
+
+    .omset-input:focus {
+      background: var(--surface) !important;
+      border-color: var(--primary) !important;
     }
 
     tfoot td {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--navy);
-      border-top: 2px solid var(--navy);
-      padding: 10px 4px;
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-top: 2px solid var(--primary-border);
+      padding: 11px 6px;
       font-size: 12px;
     }
 
-    /* Daftar Pengeluaran */
+    /* Daftar Pengeluaran (Ringkas tanpa kartu menumpuk) */
+    .expense-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 0;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .expense-stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 4px;
+    }
+    .expense-stat-card + .expense-stat-card {
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+    .expense-stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .expense-stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .expense-stat-card.stat-bersama .expense-stat-val {
+      color: var(--primary-light);
+    }
+    .expense-stat-card.stat-alat .expense-stat-val {
+      color: var(--amber-text);
+    }
+    .expense-stat-card.stat-total .expense-stat-val {
+      color: var(--text);
+    }
+    .expense-tip-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
     .expense-list {
       display: flex;
       flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+    .expense-row-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
     }
-
-    .expense-item {
+    .expense-row-compact:active {
+      background: var(--bg);
+    }
+    .expense-row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .expense-row-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .expense-row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .expense-row-sub .dot-alat {
+      color: var(--amber-text);
+      font-weight: 700;
+    }
+    .expense-row-sub .dot-bersama {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+    .expense-row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .expense-row-amount {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .expense-row-compact.is-alat .expense-row-amount {
+      color: var(--amber-text);
+    }
+    .btn-icon-del {
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.08);
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-icon-del:active {
+      transform: scale(0.95);
+      background: rgba(239, 68, 68, 0.2);
+    }
+    .expense-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      background: #f8fafc;
+      font-size: 13px;
+    }
+    .expense-totals .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .expense-totals .row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .expense-quick-add {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
     }
 
-    .expense-row-top {
+    .summary-toggle-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .btn-summary-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .summary-grid.compact .stat-card:not(.highlight) {
+      display: none;
+    }
+
+    .summary-grid.compact {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Pengaturan UI Modern - Grouped Mobile Settings */
+    .settings-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 18px 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-section-label:first-of-type {
+      margin-top: 4px;
+    }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .settings-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .settings-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .settings-icon.icon-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .settings-icon.icon-slate {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .settings-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .settings-head-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settings-head-text .card-title {
+      margin: 0 0 2px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .settings-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .settings-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .settings-preview-pill {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
     }
 
-    .badge {
-      display: inline-block;
+    [data-theme="dark"] .settings-preview-pill {
+      color: #5eead4;
+    }
+
+    .settings-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .settings-actions-grid .btn {
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+
+    @media (max-width: 360px) {
+      .settings-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Statistik UI Modern - Clean Mobile Analytics */
+    .stats-hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .stats-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stats-hero-label {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .stats-hero-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
       white-space: nowrap;
     }
 
-    .badge-bos {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid #fcd34d;
+    .stats-hero-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
     }
 
-    .badge-bersama {
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .expense-fields {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 640px) {
-      .expense-fields {
-        grid-template-columns: 160px 1fr 160px;
-      }
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 13px;
-      background: #f8fafc;
-      border: 1px dashed var(--input-border);
-      border-radius: 10px;
-    }
-
-    /* Tombol */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    .btn-block {
+    .stats-progress-track {
       width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
     }
 
-    .btn-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+    .stats-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.3s ease;
     }
 
-    @media (min-width: 640px) {
-      .btn-group {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .stats-hero-sub {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: 0.9;
     }
 
-    /* Statistik Detail */
-    .stats-list {
+    .stats-grid-modern {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .mini-stat {
-      background: #f8fafc;
+    .stat-tile {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .mini-stat .k {
+    .stat-tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-tile-icon.icon-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .stat-tile-icon.icon-slate {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .stat-tile-icon.icon-green {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    [data-theme="dark"] .stat-tile-icon.icon-green {
+      color: #34d399;
+    }
+
+    .stat-tile-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .stat-tile .k {
       font-size: 11px;
       color: var(--muted);
       font-weight: 600;
       display: block;
     }
 
-    .mini-stat .v {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-top: 2px;
+    .stat-tile .v {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
       display: block;
+      margin-top: 2px;
+    }
+
+    .stats-insight-card {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-insight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stats-insight-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stats-insight-row strong {
+      color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
-    .expense-totals {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 12px;
-      padding: 12px;
-      background: #f8fafc;
-      border-radius: 10px;
+    /* Crypto / Bitcoin-Style Line Chart */
+    .btc-chart-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 13px;
+      border-radius: var(--radius);
+      padding: 16px 14px 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
     }
 
-    .expense-totals .row {
+    .btc-chart-head {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .expense-totals .row.total {
-      border-top: 1px solid var(--input-border);
-      padding-top: 6px;
+    .btc-chart-pair {
+      font-size: 12px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    .btc-chart-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .btc-chart-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .btc-trend-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btc-trend-badge.up {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .btc-trend-badge.down {
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btc-trend-badge.flat {
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .btc-trend-badge.up {
+      color: #34d399;
+    }
+
+    [data-theme="dark"] .btc-trend-badge.down {
+      color: #f87171;
+    }
+
+    .btc-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      margin: 6px 0 10px;
+      touch-action: pan-y;
+    }
+
+    .btc-canvas-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+  
+    /* Omset UI/UX Modern */
+    .omset-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .omset-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .omset-hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+    }
+
+    .omset-hero-total {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .omset-hero-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .omset-hero-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omset-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .omset-hero-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .omset-hero-stat .k {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .omset-hero-stat .v {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .omset-hero-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .omset-hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+
+    .omset-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .omset-filters {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .omset-filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .omset-filter-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .omset-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .omset-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      min-height: 60px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.08s ease;
+      overflow: hidden;
+    }
+    .omset-item:active {
+      transform: scale(0.96);
+    }
+
+    .omset-item.filled {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .omset-item.empty {
+      background: var(--bg);
+      border-style: dashed;
+      border-color: var(--input-border);
+    }
+
+    .omset-item.next-day {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .omset-grid-day {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .omset-item.filled .omset-grid-day {
+      color: var(--primary);
+    }
+
+    .omset-item.next-day .omset-grid-day {
+      color: #ffffff;
+    }
+
+    .omset-grid-date {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .omset-item.next-day .omset-grid-date {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .omset-grid-amt {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .omset-item.filled .omset-grid-amt {
+      color: var(--text);
+    }
+
+    .omset-item.empty .omset-grid-amt {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .omset-item.next-day .omset-grid-amt {
+      color: #ffffff;
+    }
+
+    .omset-list .empty-state {
+      grid-column: 1 / -1;
+    }
+
+    .omset-day-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.05;
+      background: var(--surface-muted);
+      color: var(--muted);
+    }
+
+    .omset-item.filled .omset-day-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .omset-item.next-day .omset-day-pill {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .omset-day-pill span {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .omset-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .omset-item-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .omset-item-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .omset-item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .omset-item-amount {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .omset-item.empty .omset-item-amount {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .omset-item.next-day .omset-item-amount {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .omset-item-pct {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omset-item.empty .omset-item-pct {
+      color: var(--muted);
+    }
+
+    .omset-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .omset-total-bar {
+      color: #5eead4;
+    }
+
+    .omset-total-bar-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omset-total-bar-right .sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+  
+    /* Restored core UI styles: Buttons, Badges, Chips, Forms, Bottom Nav, Modals, Toast, Dark Mode */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-group .btn { flex: 1; min-width: 140px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:active { background: var(--primary-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+    .btn-secondary:active { background: var(--surface-muted); }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger:active { background: #fee2e2; }
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-theme svg { width: 17px; height: 17px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-bos {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .badge-bersama {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .quick-fill-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .chip-btn:active {
+      transform: scale(0.95);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .chip-btn.chip-alat {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
     .password-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
-
-    @media (min-width: 640px) {
-      .password-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (min-width: 520px) {
+      .password-grid { grid-template-columns: 1fr 1fr; }
     }
-
-    /* Toast Notifikasi - Tersembunyi default & fixed */
-    .toast {
-      display: none !important;
-      position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy-dark);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-      z-index: 400;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
     }
 
-    .toast.show {
-      display: block !important;
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .bottom-nav .tab-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .bottom-nav .tab-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+    .bottom-nav .tab-btn.active {
+      background: transparent;
+      box-shadow: none;
+      color: var(--primary);
     }
 
-    /* Modal Konfirmasi - Tersembunyi default & fixed */
+    /* Modals */
     .modal-backdrop {
-      display: none !important;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 500;
     }
-
     .modal-backdrop.open {
-      display: flex !important;
+      display: flex;
     }
-
     .modal {
-      background: var(--card);
-      border-radius: 14px;
-      max-width: 380px;
       width: 100%;
-      padding: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      max-width: 400px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
     }
-
     .modal h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: var(--navy);
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
     }
-
     .modal p {
-      margin: 0 0 16px;
+      margin: 0 0 12px;
       font-size: 13px;
       color: var(--muted);
+      line-height: 1.45;
     }
-
     .modal-actions {
       display: flex;
-      justify-content: flex-end;
       gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+    .modal-actions .btn {
+      flex: 1;
     }
 
-    @media (max-width: 400px) {
-      .app-title { font-size: 16px; }
-      .card { padding: 11px; }
-      .stat-card { padding: 10px; }
-      .stat-card .value { font-size: 14px; }
-      .tab-btn { font-size: 12px; padding: 9px 4px; }
-      table { font-size: 12px; }
-      .day-meta { font-size: 11px; }
-      .day-name { font-size: 10px; }
-      th, td { padding: 5px 3px; }
-      .omset-input { padding: 6px 4px !important; }
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 400;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Dark Mode Overrides */
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --input-border: #334155;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --primary-border: rgba(20, 184, 166, 0.35);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --amber-text: #fbbf24;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --danger: #f87171;
+    }
+    [data-theme="dark"] header {
+      background: rgba(17, 24, 39, 0.92);
+    }
+    [data-theme="dark"] .bottom-nav {
+      background: rgba(17, 24, 39, 0.96);
+    }
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+
+    /* === Sinkronisasi Visual: Warna, Ikon, & Tata Letak === */
+    .card, .settings-card, .stats-insight-card, .btc-chart-card, .omset-hero, .stat-tile {
+      border-radius: var(--radius);
+    }
+    .card {
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-header {
+      margin-bottom: 12px;
+    }
+    .tab-panel {
+      padding-top: 2px;
+    }
+    .expense-tip-box {
+      padding: 9px 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      align-items: flex-start;
+    }
+    .expense-quick-add {
+      background: transparent;
+      border: none;
+      padding: 2px 0 8px;
+      margin-bottom: 6px;
+    }
+    .btn-icon-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .expense-row-compact {
+      padding: 11px 4px;
+    }
+    .expense-row-compact.is-alat {
+      border-left: 3px solid var(--amber-border);
+      padding-left: 10px;
+      border-radius: 4px;
+    }
+    .expense-row-compact:not(.is-alat) {
+      border-left: 3px solid var(--primary-border);
+      padding-left: 10px;
+      border-radius: 4px;
+    }
+    .expense-stat-card.stat-bersama .expense-stat-val {
+      color: var(--primary);
+    }
+    [data-theme="dark"] .expense-stat-card.stat-bersama .expense-stat-val {
+      color: var(--primary-light);
+    }
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .settings-card,
+    [data-theme="dark"] .stats-insight-card,
+    [data-theme="dark"] .btc-chart-card,
+    [data-theme="dark"] .stat-tile {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .stat-card.highlight,
+    [data-theme="dark"] .omset-hero,
+    [data-theme="dark"] .stats-hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+    .header-top {
+      margin-bottom: 4px;
+    }
+    .role-badge, .save-badge, .btn-theme {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-theme {
+      width: 30px;
+    }
+    .bottom-nav .tab-btn svg {
+      stroke-width: 1.9;
+    }
+    .settings-icon, .stat-tile-icon {
+      border-radius: 12px;
+    }
+    /* === End Sinkronisasi Visual === */
   </style>
 </head>
 <body>
@@ -953,7 +2033,7 @@
     <div class="login-card">
       <div class="login-brand">
         <div class="login-icon">Rp</div>
-        <h1 class="login-title">Rekapan Harian 30 Hari</h1>
+        <h1 class="login-title">Rekapan Harian</h1>
         <p class="login-subtitle">Masukkan PIN untuk masuk sebagai Admin</p>
       </div>
 
@@ -988,9 +2068,9 @@
         <button type="button" class="pin-key" data-pin-key="7">7</button>
         <button type="button" class="pin-key" data-pin-key="8">8</button>
         <button type="button" class="pin-key" data-pin-key="9">9</button>
-        <button type="button" class="pin-key action-del" data-pin-action="back" aria-label="Hapus">⌫</button>
+        <div class="pin-key-spacer" aria-hidden="true"></div>
         <button type="button" class="pin-key" data-pin-key="0">0</button>
-        <button type="button" class="pin-key action-ok" data-pin-action="ok" aria-label="Masuk">✓</button>
+        <button type="button" class="pin-key action-del" data-pin-action="back" aria-label="Hapus">⌫</button>
       </div>
 
       <label class="login-remember" for="rememberMe" style="justify-content: center;">
@@ -1009,181 +2089,328 @@
     <header>
       <div class="container">
         <div class="header-top">
-          <h1 class="app-title">Rekapan Harian 30 Hari</h1>
+          <h1 class="app-title">Rekapan Harian</h1>
           <div class="header-actions">
+            <button type="button" class="btn-theme" id="btnThemeToggle" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema">
+              <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
             <span class="role-badge" id="roleBadge">Admin</span>
-            <span class="save-badge" id="saveStatus">Tersimpan otomatis</span>
-            <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
+            <span class="save-badge" id="saveStatus">Tersimpan</span>
           </div>
         </div>
-        <div class="period-picker">
-          <label for="periodSelect">Pilih Periode (12 Siklus)</label>
-          <select id="periodSelect" aria-label="Pilih Periode"></select>
-        </div>
+
       </div>
     </header>
 
     <main class="container">
-      <!-- Ringkasan Atas -->
-      <section class="summary-section" aria-label="Ringkasan Perhitungan">
-        <div class="summary-grid">
-          <div class="stat-card">
-            <span class="label">Total Omset (30 Hari)</span>
-            <div class="value" id="sumTotalOmset">Rp0</div>
+
+
+
+
+      <!-- Tab 0: Beranda -->
+      <section id="tab-beranda" class="tab-panel active" role="tabpanel" style="margin-top: 14px;">
+
+        <div class="card" style="padding: 14px;">
+          <div class="card-header" style="margin-bottom: 10px;" id="summaryCardHeader">
+            <h2 class="card-title">Ringkasan</h2>
+            <button type="button" class="btn-summary-toggle" id="btnToggleSummary">
+              <span id="summaryToggleText">Lihat Semua</span>
+            </button>
           </div>
-          <div class="stat-card">
-            <span class="label">Total Persen (10%)</span>
-            <div class="value" id="sumTotalPersen">Rp0</div>
+          <div class="summary-grid compact" id="summaryGrid">
+            <div class="stat-card">
+              <span class="label">Total Omset</span>
+              <div class="value" id="sumTotalOmset">Rp0</div>
+            </div>
+            <div class="stat-card">
+              <span class="label">Bagian 10%</span>
+              <div class="value" id="sumTotalPersen">Rp0</div>
+            </div>
+            <div class="stat-card">
+              <span class="label">Sewa / Bulan</span>
+              <div class="value" id="sumSewaBulan">Rp0</div>
+            </div>
+            <div class="stat-card">
+              <span class="label">Biaya Bersama</span>
+              <div class="value" id="sumPengeluaranBersama">Rp0</div>
+              <div class="sub-note">Bagi dua</div>
+            </div>
+            <div class="stat-card">
+              <span class="label">Biaya Alat</span>
+              <div class="value" id="sumPengeluaranAlat">Rp0</div>
+              <div class="sub-note">Potong Bos</div>
+            </div>
+            <div class="stat-card">
+              <span class="label">Sisa Bersih</span>
+              <div class="value" id="sumSisaBersih">Rp0</div>
+            </div>
+            <div class="stat-card highlight">
+              <span class="label">Bagian Anda</span>
+              <div class="value" id="sumBagianAnda">Rp0</div>
+              <div class="sub-note">Utuh</div>
+            </div>
+            <div class="stat-card highlight">
+              <span class="label">Bagian Bos</span>
+              <div class="value" id="sumBagianBos">Rp0</div>
+              <div class="sub-note">Dikurangi Alat</div>
+            </div>
           </div>
-          <div class="stat-card">
-            <span class="label">Sewa Ruko / Bulan</span>
-            <div class="value" id="sumSewaBulan">Rp0</div>
-          </div>
-          <div class="stat-card">
-            <span class="label">Pengeluaran Bersama</span>
-            <div class="value" id="sumPengeluaranBersama">Rp0</div>
-            <div class="sub-note">Non-Alat (bagi 2)</div>
-          </div>
-          <div class="stat-card">
-            <span class="label">Potongan Alat (Bos)</span>
-            <div class="value" id="sumPengeluaranAlat">Rp0</div>
-            <div class="sub-note">Khusus kata "alat"</div>
-          </div>
-          <div class="stat-card">
-            <span class="label">Sisa Bersih (Sebelum Bagi 2)</span>
-            <div class="value" id="sumSisaBersih">Rp0</div>
-          </div>
-          <div class="stat-card highlight">
-            <span class="label">Bagian Anda (Bagi 2)</span>
-            <div class="value" id="sumBagianAnda">Rp0</div>
-            <div class="sub-note">Utuh tanpa potong Alat</div>
-          </div>
-          <div class="stat-card highlight">
-            <span class="label">Bagian Bos (Bagi 2 - Alat)</span>
-            <div class="value" id="sumBagianBos">Rp0</div>
-            <div class="sub-note">Sudah dipotong Alat</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">Akses Cepat</h2>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btnBerandaInputOmset">+ Input Omset</button>
+            <button type="button" class="btn btn-secondary" id="btnBerandaInputExpense">+ Pengeluaran</button>
           </div>
         </div>
       </section>
 
-      <!-- Tab Navigasi -->
-      <nav class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tab-omset" role="tab" aria-selected="true">Omset Harian</button>
-        <button type="button" class="tab-btn" data-tab="tab-pengeluaran" role="tab" aria-selected="false">Pengeluaran</button>
-        <button type="button" class="tab-btn" data-tab="tab-statistik" role="tab" aria-selected="false">Statistik &amp; Data</button>
-      </nav>
-
       <!-- Tab 1: Omset Harian -->
-      <section id="tab-omset" class="tab-panel active" role="tabpanel">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Tabel Omset 30 Hari</h2>
-            <span class="badge badge-bersama" id="omsetRangeLabel">-</span>
+      <section id="tab-omset" class="tab-panel" role="tabpanel" style="margin-top: 10px;">
+        <div class="omset-hero">
+          <div class="omset-hero-top">
+            <div>
+              <div class="omset-hero-label">Total Omset</div>
+              <div class="omset-hero-total" id="omsetHeroTotal">Rp0</div>
+              <div class="omset-hero-sub" id="omsetRangeLabel">-</div>
+            </div>
+            <span class="omset-hero-badge" id="omsetHeroDays">0 / 30 hari</span>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width: 30px;">No</th>
-                  <th style="width: 30%;">Tanggal</th>
-                  <th class="num" style="width: 38%;">Omset (Rp)</th>
-                  <th class="num" style="width: 24%;">10%</th>
-                </tr>
-              </thead>
-              <tbody id="omsetTbody"></tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="2">TOTAL</td>
-                  <td class="num" id="footTotalOmset">Rp0</td>
-                  <td class="num" id="footTotalPersen">Rp0</td>
-                </tr>
-              </tfoot>
-            </table>
+          <div class="omset-hero-stats">
+            <div class="omset-hero-stat">
+              <span class="k">Bagian 10%</span>
+              <span class="v" id="omsetHeroPersen">Rp0</span>
+            </div>
+            <div class="omset-hero-stat">
+              <span class="k">Rata-rata / Hari</span>
+              <span class="v" id="omsetHeroAvg">Rp0</span>
+            </div>
+          </div>
+          <div class="omset-hero-progress">
+            <div class="omset-hero-progress-fill" id="omsetHeroProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 14px;">
+          <div class="omset-toolbar">
+            <div class="omset-filters" role="group" aria-label="Filter Omset">
+              <button type="button" class="omset-filter-btn active" data-omset-filter="all">Semua</button>
+              <button type="button" class="omset-filter-btn" data-omset-filter="filled">Terisi</button>
+              <button type="button" class="omset-filter-btn" data-omset-filter="empty">Kosong</button>
+            </div>
+          </div>
+
+          <div class="omset-list" id="omsetList"></div>
+
+          <div class="omset-total-bar">
+            <span>TOTAL</span>
+            <div class="omset-total-bar-right">
+              <strong id="footTotalOmset">Rp0</strong>
+              <span class="sub">10%: <span id="footTotalPersen">Rp0</span></span>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Tab 2: Catatan Pengeluaran -->
-      <section id="tab-pengeluaran" class="tab-panel" role="tabpanel">
+      <section id="tab-pengeluaran" class="tab-panel" role="tabpanel" style="margin-top: 14px;">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Catatan Pengeluaran</h2>
-            <button type="button" class="btn btn-primary" id="btnAddExpense">+ Tambah Baris</button>
+            <h2 class="card-title">Pengeluaran</h2>
+            <button type="button" class="btn btn-primary" id="btnAddExpense">+ Tambah</button>
           </div>
-          <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
-            Tips: Tulis kata <strong>Alat</strong> di keterangan (misal: <em>Alat Alat</em>, <em>Beli Alat</em>) agar otomatis diberi tanda <strong>Potong Bos</strong> dan dipotong langsung dari Bagian Bos.
-          </div>
-          <div class="expense-list" id="expenseList"></div>
 
-          <div class="expense-totals">
-            <div class="row">
-              <span>Pengeluaran Bersama (Non-Alat)</span>
-              <strong id="expTotalBersama">Rp0</strong>
+          <div class="expense-summary-grid" aria-label="Ringkasan Pengeluaran">
+            <div class="expense-stat-card stat-bersama">
+              <span class="expense-stat-label">Bersama</span>
+              <strong class="expense-stat-val" id="expTotalBersama">Rp0</strong>
             </div>
-            <div class="row">
-              <span>Pengeluaran Alat (Potong Bos)</span>
-              <strong id="expTotalAlat">Rp0</strong>
+            <div class="expense-stat-card stat-alat">
+              <span class="expense-stat-label">Alat</span>
+              <strong class="expense-stat-val" id="expTotalAlat">Rp0</strong>
             </div>
-            <div class="row total">
-              <span>Total Semua Pengeluaran</span>
-              <strong id="expTotalAll">Rp0</strong>
+            <div class="expense-stat-card stat-total">
+              <span class="expense-stat-label">Total</span>
+              <strong class="expense-stat-val" id="expTotalAll">Rp0</strong>
             </div>
           </div>
+
+          <div class="expense-tip-box">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--primary);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Tulis kata <strong>Alat</strong> agar otomatis memotong Bagian Bos.</span>
+          </div>
+
+          <div class="expense-quick-add" aria-label="Tambah Cepat Pengeluaran">
+            <span class="quick-fill-label">Cepat:</span>
+            <button type="button" class="chip-btn" data-quick-exp="Listrik">+ Listrik</button>
+            <button type="button" class="chip-btn" data-quick-exp="Air">+ Air</button>
+            <button type="button" class="chip-btn" data-quick-exp="Sampah">+ Sampah</button>
+            <button type="button" class="chip-btn chip-alat" data-quick-exp="Alat">+ Alat (Bos)</button>
+          </div>
+
+          <div class="expense-list" id="expenseList"></div>
         </div>
       </section>
 
-      <!-- Tab 3: Statistik & Pengaturan -->
-      <section id="tab-statistik" class="tab-panel" role="tabpanel">
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 12px;">Statistik Ringkas Bulanan</h2>
-          <div class="stats-list">
-            <div class="mini-stat">
-              <span class="k">Rata-rata / Hari (Aktif)</span>
+      <!-- Tab 3: Statistik -->
+      <section id="tab-statistik" class="tab-panel" role="tabpanel" style="margin-top: 10px;">
+        <div class="btc-chart-card">
+          <div class="btc-chart-head">
+            <div>
+              <div class="btc-chart-pair">
+                <span id="btcCycleName">OMSET / 30H</span>
+                <span>•</span>
+                <span id="statHeroPct">0%</span>
+              </div>
+              <div class="btc-chart-price" id="btcFocusPrice">Rp0</div>
+              <div class="btc-chart-sub" id="btcFocusDate">Geser / ketuk grafik untuk lihat nilai harian</div>
+            </div>
+            <span class="btc-trend-badge flat" id="btcTrendBadge">0.0%</span>
+          </div>
+
+          <div class="btc-canvas-wrap" id="btcChartWrap">
+            <svg id="btcChartSvg" viewBox="0 0 360 200" preserveAspectRatio="none" aria-label="Grafik Omset Harian"></svg>
+          </div>
+
+        </div>
+
+        <div class="settings-section-label">Ringkasan</div>
+
+        <div class="stats-grid-modern">
+          <div class="stat-tile">
+            <div class="stat-tile-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <span class="k">Rata-rata</span>
               <span class="v" id="statAvg">Rp0</span>
             </div>
-            <div class="mini-stat">
-              <span class="k">Jumlah Hari Terisi</span>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon icon-slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <span class="k">Hari Terisi</span>
               <span class="v" id="statDays">0 / 30</span>
             </div>
-            <div class="mini-stat">
-              <span class="k">Omset Tertinggi</span>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <span class="k">Tertinggi</span>
               <span class="v" id="statMax">Rp0</span>
             </div>
-            <div class="mini-stat">
-              <span class="k">Omset Terendah (Aktif)</span>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+            <div>
+              <span class="k">Terendah</span>
               <span class="v" id="statMin">Rp0</span>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">Pengaturan Sewa Ruko (Periode Ini)</h2>
-          <label class="field-label" for="sewaTahunInput">Sewa Ruko / Tahun (Rp)</label>
-          <input type="number" id="sewaTahunInput" inputmode="numeric" min="0" step="100000" placeholder="15000000">
-          <div class="sub-note" style="margin-top: 6px;">
-            Otomatis dibagi 12 menjadi Sewa Ruko / Bulan: <strong id="sewaBulanPreview">Rp1.250.000</strong>
+        <div class="settings-section-label">Detail</div>
+
+        <div class="stats-insight-card">
+          <div class="stats-insight-row">
+            <span>Total Omset</span>
+            <strong id="statHeroOmset">Rp0</strong>
+          </div>
+          <div class="stats-insight-row">
+            <span>Bagian 10%</span>
+            <strong id="statTotalPersen">Rp0</strong>
+          </div>
+          <div class="stats-insight-row">
+            <span>Biaya Bersama</span>
+            <strong id="statPengeluaranBersama">Rp0</strong>
+          </div>
+          <div class="stats-insight-row">
+            <span>Biaya Alat</span>
+            <strong id="statPengeluaranAlat">Rp0</strong>
+          </div>
+          <div class="stats-insight-row">
+            <span>Sisa Bersih</span>
+            <strong id="statSisaBersih">Rp0</strong>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">Backup &amp; Kelola Data</h2>
-          <p style="font-size: 12px; color: var(--muted); margin: 0 0 12px;">
-            Semua perubahan tersimpan otomatis di browser perangkat ini. Gunakan <strong>Export JSON</strong> untuk memindahkan data ke HP Bos atau sebagai cadangan.
-          </p>
+      <!-- Tab 4: Pengaturan -->
+      <section id="tab-pengaturan" class="tab-panel" role="tabpanel" style="margin-top: 10px;">
+        <div class="settings-section-label">Periode</div>
+
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="settings-head-text">
+              <h2 class="card-title">Kelola Siklus</h2>
+              <p class="settings-desc">Atur siklus 30 hari yang sedang berjalan.</p>
+            </div>
+          </div>
+
+          <div class="period-picker">
+            <label for="periodSelect">Siklus Aktif</label>
+            <select id="periodSelect" aria-label="Pilih Siklus"></select>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="password-grid" style="margin-bottom: 10px;">
+            <div class="login-field" style="margin-bottom: 0;">
+              <label for="newCycleName">Nama Siklus Baru</label>
+              <input type="text" id="newCycleName" placeholder="Contoh: Des 2026">
+            </div>
+            <div class="login-field" style="margin-bottom: 0;">
+              <label for="newCycleStart">Tanggal Mulai</label>
+              <input type="date" id="newCycleStart">
+            </div>
+          </div>
           <div class="btn-group">
-            <button type="button" class="btn btn-primary" id="btnExport">Export JSON Backup</button>
-            <button type="button" class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
-            <button type="button" class="btn btn-secondary" id="btnImportTrigger">Import JSON</button>
-            <button type="button" class="btn btn-danger" id="btnReset" style="padding: 10px 14px; font-size: 14px;">Reset Data Awal</button>
+            <button type="button" class="btn btn-primary" id="btnAddCycle">+ Tambah Siklus</button>
+            <button type="button" class="btn btn-danger" id="btnDeleteCycle" style="padding: 10px 14px; font-size: 13px;">Hapus Siklus</button>
           </div>
-          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
         </div>
 
-        <div class="card" id="passwordCard">
-          <h2 class="card-title" style="margin-bottom: 8px;">Ubah PIN Login</h2>
-          <p style="font-size: 12px; color: var(--muted); margin: 0 0 12px;">
-            Gunakan 4–6 digit angka untuk PIN baru. Perubahan tersimpan otomatis di browser perangkat ini.
-          </p>
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="settings-head-text">
+              <h2 class="card-title">Sewa Ruko</h2>
+              <p class="settings-desc">Biaya per tahun otomatis dibagi 12 per bulan.</p>
+            </div>
+          </div>
+          <label class="field-label" for="sewaTahunInput">Sewa per Tahun (Rp)</label>
+          <input type="text" id="sewaTahunInput" inputmode="numeric" placeholder="15.000.000">
+          <div class="settings-preview-pill">
+            <span>Sewa per Bulan</span>
+            <strong id="sewaBulanPreview">Rp1.250.000</strong>
+          </div>
+        </div>
+
+        <div class="settings-section-label">Keamanan</div>
+
+        <div class="settings-card" id="passwordCard">
+          <div class="settings-card-head">
+            <div class="settings-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="settings-head-text">
+              <h2 class="card-title">PIN Login</h2>
+              <p class="settings-desc">Pakai 4–6 angka untuk kunci aplikasi.</p>
+            </div>
+          </div>
           <div class="login-field">
             <label for="oldPinInput">PIN Lama</label>
             <input type="password" id="oldPinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN lama">
@@ -1199,27 +2426,147 @@
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-block" id="btnSavePin">Simpan PIN</button>
-          <button type="button" class="btn btn-danger btn-block hidden" id="btnDisablePin" style="margin-top:8px;">Matikan Kunci PIN</button>
+          <button type="button" class="btn btn-danger btn-block hidden" id="btnDisablePin" style="margin-top:8px;">Matikan PIN</button>
         </div>
 
-        <div class="card" id="biometricCard">
-          <h2 class="card-title" style="margin-bottom: 8px;">Keamanan &amp; Sidik Jari</h2>
+        <div class="settings-card" id="biometricCard">
+          <div class="settings-card-head">
+            <div class="settings-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+            </div>
+            <div class="settings-head-text">
+              <h2 class="card-title">Sidik Jari</h2>
+              <p class="settings-desc">Masuk cepat dengan sidik jari HP.</p>
+            </div>
+          </div>
           <div id="bioStatusBox" class="bio-status-box">
             Memeriksa dukungan sensor sidik jari perangkat...
           </div>
           <div class="btn-group">
-            <button type="button" class="btn btn-primary" id="btnEnableBio">Aktifkan / Sinkronkan Sidik Jari HP</button>
-            <button type="button" class="btn btn-danger hidden" id="btnDisableBio" style="padding: 10px 14px; font-size: 14px;">Nonaktifkan Sidik Jari</button>
+            <button type="button" class="btn btn-primary" id="btnEnableBio">Aktifkan Sidik Jari</button>
+            <button type="button" class="btn btn-danger hidden" id="btnDisableBio" style="padding: 10px 14px; font-size: 13px;">Matikan Sidik Jari</button>
           </div>
-          <div class="sub-note" style="margin-top: 8px;">
-            Sidik jari bekerja otomatis di aplikasi APK (Capacitor) atau web dengan HTTPS. Jika dibatalkan atau sensor tidak tersedia, kamu selalu bisa masuk menggunakan PIN.
+        </div>
+
+        <div class="settings-section-label">Data</div>
+
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-icon icon-slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="settings-head-text">
+              <h2 class="card-title">Cadangan Data</h2>
+              <p class="settings-desc">Simpan atau pulihkan data aplikasi di sini.</p>
+            </div>
           </div>
+          <div class="settings-actions-grid">
+            <button type="button" class="btn btn-primary" id="btnExport">Export JSON</button>
+            <button type="button" class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
+            <button type="button" class="btn btn-secondary" id="btnImportTrigger">Import JSON</button>
+            <button type="button" class="btn btn-danger" id="btnReset" style="padding: 10px 12px; font-size: 13px;">Reset Data</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
         </div>
       </section>
     </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi Utama">
+      <button type="button" class="tab-btn active" data-tab="tab-beranda" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-omset" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Omset</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-pengeluaran" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        <span>Pengeluaran</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-statistik" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Statistik</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-pengaturan" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Toast Notifikasi -->
+  <!-- Modal Popup Input Omset -->
+  <div class="modal-backdrop" id="omsetModal" role="dialog" aria-modal="true" aria-labelledby="omsetModalTitle">
+    <div class="modal">
+      <h3 id="omsetModalTitle">Input Omset</h3>
+      <p style="margin-bottom: 14px;">Masukkan nominal omset hari ini.</p>
+      <div style="margin-bottom: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text);" id="omsetModalDayLabel">-</div>
+      <div class="login-field">
+        <label for="omsetModalInput">Nominal Omset (Rp)</label>
+        <input type="text" id="omsetModalInput" inputmode="numeric" placeholder="Contoh: 500.000" style="width: 100%; padding: 12px 14px; font-weight: 700;">
+        <div class="sub-note" style="margin-top: 6px;">
+          Estimasi 10%: <strong id="omsetModalPersenPreview" style="color: var(--primary);">Rp0</strong>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" id="omsetModalCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="omsetModalSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Popup Catat Pengeluaran -->
+  <div class="modal-backdrop" id="expenseModal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+    <div class="modal">
+      <h3 id="expenseModalTitle">Tambah Pengeluaran</h3>
+      <p style="margin-bottom: 14px;">Tulis kata <strong>Alat</strong> agar memotong Bagian Bos.</p>
+      <div class="login-field">
+        <label for="expenseModalDate">Tanggal</label>
+        <input type="date" id="expenseModalDate" style="width: 100%; padding: 10px 12px;">
+      </div>
+      <div class="login-field">
+        <label for="expenseModalKet">Keterangan</label>
+        <input type="text" id="expenseModalKet" placeholder="Contoh: Listrik / Alat Alat / Sampah" style="width: 100%; padding: 10px 12px;">
+        <div class="expense-quick-add" style="margin-top: 8px; margin-bottom: 0;">
+          <button type="button" class="chip-btn" data-modal-exp="Listrik">Listrik</button>
+          <button type="button" class="chip-btn" data-modal-exp="Air">Air</button>
+          <button type="button" class="chip-btn" data-modal-exp="Sampah">Sampah</button>
+          <button type="button" class="chip-btn chip-alat" data-modal-exp="Alat">Alat (Bos)</button>
+        </div>
+      </div>
+      <div class="login-field" style="margin-bottom: 6px;">
+        <label for="expenseModalNominal">Nominal (Rp)</label>
+        <input type="text" id="expenseModalNominal" inputmode="numeric" placeholder="Contoh: 150.000" style="width: 100%; padding: 12px 14px; font-weight: 700;">
+      </div>
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" id="expenseModalCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="expenseModalSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Popup Set Siklus -->
+  <div class="modal-backdrop" id="setCycleModal" role="dialog" aria-modal="true" aria-labelledby="setCycleModalTitle">
+    <div class="modal">
+      <h3 id="setCycleModalTitle">Buat Siklus Baru</h3>
+      <p style="margin-bottom: 14px;">Belum ada siklus aktif. Buat siklus 30 hari sekarang untuk langsung mulai mencatat.</p>
+      <div class="login-field">
+        <label for="setCycleModalName">Nama Siklus Baru</label>
+        <input type="text" id="setCycleModalName" placeholder="Contoh: Des 2026" style="width: 100%; padding: 10px 12px;">
+      </div>
+      <div class="login-field" style="margin-bottom: 6px;">
+        <label for="setCycleModalStart">Tanggal Mulai</label>
+        <input type="date" id="setCycleModalStart" style="width: 100%; padding: 10px 12px;">
+      </div>
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" id="setCycleModalCancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="setCycleModalSave">Simpan &amp; Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Toast Notifikasi -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Modal Konfirmasi -->
@@ -1267,14 +2614,166 @@
       }, { passive: false });
 
       const STORAGE_KEY = 'rekapan_harian_30_hari_v1';
+      const SETUP_DONE_KEY = 'rekapan_harian_setup_done_v1';
       const AUTH_PIN_KEY = 'rekapan_harian_pin_v1';
       const SESSION_KEY = 'rekapan_harian_session_v1';
+      const PIN_TIME_KEY = 'rekapan_harian_pin_time_v1';
+      const BIO_BG_KEY = 'rekapan_harian_bio_bg_v1';
+      const PIN_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 jam
+      const BIO_GRACE_MS = 5 * 1000; // jeda 5 detik saat pindah aplikasi
       const BIO_ENABLED_KEY = 'rekapan_harian_bio_enabled_v1';
       const BIO_CRED_ID_KEY = 'rekapan_harian_bio_cred_id_v1';
       const DEFAULT_SEWA_TAHUN = 15000000;
-      const DEFAULT_PIN = '';
 
-      let currentUser = null;
+      const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const BULAN_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+      function formatCycleNameFromDate(isoDate) {
+        const parts = String(isoDate || '').split('-').map(Number);
+        if (parts.length === 3 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1]) && parts[1] >= 1 && parts[1] <= 12) {
+          return `${BULAN_SHORT_ID[parts[1] - 1]} ${parts[0]}`;
+        }
+        return '';
+      }
+
+      function formatShortDateId(isoDate) {
+        const parts = String(isoDate || '').split('-').map(Number);
+        if (parts.length === 3 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1]) && !Number.isNaN(parts[2]) && parts[1] >= 1 && parts[1] <= 12) {
+          return `${parts[2]} ${BULAN_SHORT_ID[parts[1] - 1]}`;
+        }
+        return isoDate || '';
+      }
+
+      function formatCycleOptionLabel(def) {
+        const endDate = addDays(def.start, 29).iso;
+        const shortRange = `${formatShortDateId(def.start)} – ${formatShortDateId(endDate)}`;
+        const autoName = formatCycleNameFromDate(def.start);
+        const name = autoName || (def.name || '').trim();
+        return name ? `${name} • ${shortRange}` : shortRange;
+      }
+
+      function getDefaultStartIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      let state = { activePeriodIndex: -1, cycles: [], periods: {} };
+
+      function formatNumberDots(val) {
+        const digits = String(val === undefined || val === null ? '' : val).replace(/\D/g, '');
+        if (!digits) return '';
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function parseNumberDots(val) {
+        const digits = String(val === undefined || val === null ? '' : val).replace(/\D/g, '');
+        return digits ? (Number(digits) || 0) : 0;
+      }
+
+      function formatRp(num) {
+        const n = Math.round(Number(num) || 0);
+        const sign = n < 0 ? '-' : '';
+        return `${sign}Rp${Math.abs(n).toLocaleString('id-ID')}`;
+      }
+
+      function addDays(isoDate, days) {
+        const parts = String(isoDate || '').split('-').map(Number);
+        let dt;
+        if (parts.length === 3 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1]) && !Number.isNaN(parts[2])) {
+          dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        } else {
+          dt = new Date();
+        }
+        if (Number.isNaN(dt.getTime())) {
+          const fallback = getDefaultStartIso().split('-').map(Number);
+          dt = new Date(fallback[0], fallback[1] - 1, fallback[2]);
+        }
+        dt.setDate(dt.getDate() + Number(days || 0));
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return { iso: `${y}-${m}-${d}`, hari: HARI_ID[dt.getDay()] };
+      }
+
+      function isAlatExpense(keterangan) {
+        return /\balat\b/i.test(String(keterangan || ''));
+      }
+
+      function createEmptyPeriod() {
+        return {
+          sewaTahun: DEFAULT_SEWA_TAHUN,
+          omset: Array(30).fill(0),
+          expenses: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object' && parsed.periods) {
+              state = parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('Gagal memuat state:', err);
+        }
+        if (!Array.isArray(state.cycles)) {
+          state.cycles = [];
+        }
+        if (state.cycles.length === 0) {
+          state.activePeriodIndex = -1;
+        } else if (typeof state.activePeriodIndex !== 'number' || state.activePeriodIndex < 0 || state.activePeriodIndex >= state.cycles.length) {
+          state.activePeriodIndex = 0;
+        }
+        if (!state.periods) state.periods = {};
+        for (let i = 0; i < state.cycles.length; i++) {
+          if (!state.periods[i]) state.periods[i] = createEmptyPeriod();
+          if (!Array.isArray(state.periods[i].omset) || state.periods[i].omset.length !== 30) {
+            state.periods[i].omset = Array(30).fill(0);
+          }
+          if (!Array.isArray(state.periods[i].expenses)) {
+            state.periods[i].expenses = [];
+          }
+        }
+      }
+
+      function saveState(showStatus = true) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (showStatus) {
+            const badge = document.getElementById('saveStatus');
+            if (badge) {
+              badge.textContent = 'Tersimpan';
+            }
+          }
+        } catch (err) {
+          console.error('Gagal menyimpan state:', err);
+          showToast('Gagal menyimpan data ke browser');
+        }
+      }
+
+      function hasActiveCycle() {
+        return Array.isArray(state.cycles) && state.cycles.length > 0 && state.activePeriodIndex >= 0 && !!state.cycles[state.activePeriodIndex];
+      }
+
+      function getCurrentDef() {
+        if (!hasActiveCycle()) return null;
+        return state.cycles[state.activePeriodIndex];
+      }
+
+      function getCurrentPeriod() {
+        if (!hasActiveCycle()) return createEmptyPeriod();
+        const idx = state.activePeriodIndex;
+        if (!state.periods[idx]) state.periods[idx] = createEmptyPeriod();
+        return state.periods[idx];
+      }
+
+      let isLoggedIn = false;
       let enteredPin = '';
       let pinLocked = false;
       let pinResetTimer = null;
@@ -1450,10 +2949,10 @@
       }
 
       async function authenticateWithBiometric(isAutoTrigger) {
-        if (bioPromptInFlight || currentUser) return;
+        if (bioPromptInFlight || isLoggedIn) return;
         if (!isBioEnabled()) return;
 
-        const remember = document.getElementById('rememberMe').checked;
+        const remember = document.getElementById('rememberMe').checked || localStorage.getItem(SESSION_KEY) === '1';
         bioPromptInFlight = true;
         try {
           if (hasCapacitorBiometric()) {
@@ -1463,10 +2962,9 @@
               androidTitle: 'Login Sidik Jari',
               allowDeviceCredential: true
             });
-            const user = { username: 'admin', role: 'admin' };
-            saveSession(user, remember);
+            saveSession(remember);
             clearPinInput();
-            showApp(user);
+            showApp();
             showToast('Berhasil masuk dengan sidik jari');
             return;
           }
@@ -1500,10 +2998,9 @@
 
           const assertion = await navigator.credentials.get({ publicKey: publicKeyOptions });
           if (assertion) {
-            const user = { username: 'admin', role: 'admin' };
-            saveSession(user, remember);
+            saveSession(remember);
             clearPinInput();
-            showApp(user);
+            showApp();
             showToast('Berhasil masuk dengan sidik jari');
           }
         } catch (err) {
@@ -1550,10 +3047,9 @@
       function renderPinDots() {
         const displayEl = document.getElementById('pinDisplay');
         if (!displayEl) return;
-        const expectedLen = loadPin().length;
-        const totalDots = Math.max(expectedLen, enteredPin.length);
+        const pinLen = loadPin().length || 4;
         displayEl.innerHTML = '';
-        for (let i = 0; i < totalDots; i++) {
+        for (let i = 0; i < pinLen; i++) {
           const dot = document.createElement('span');
           dot.className = 'pin-dot' + (i < enteredPin.length ? ' filled' : '');
           displayEl.appendChild(dot);
@@ -1566,21 +3062,7 @@
         if (displayEl) {
           displayEl.classList.remove('state-success', 'state-error', 'shake');
         }
-        
-      const btnDisablePin = document.getElementById('btnDisablePin');
-      if (btnDisablePin) {
-        btnDisablePin.addEventListener('click', () => {
-          localStorage.removeItem(AUTH_PIN_KEY);
-          localStorage.removeItem(BIO_ENABLED_KEY);
-          localStorage.removeItem(BIO_CRED_ID_KEY);
-          if (typeof updateBioUI === 'function') updateBioUI();
-          btnDisablePin.classList.add('hidden');
-          showToast('Kunci PIN & Sidik Jari dimatikan');
-        });
-      }
-      if (loadPin() && btnDisablePin) btnDisablePin.classList.remove('hidden');
-
-      renderPinDots();
+        renderPinDots();
       }
 
       function submitPin() {
@@ -1588,7 +3070,7 @@
         const expected = loadPin();
         const errorEl = document.getElementById('loginError');
         const displayEl = document.getElementById('pinDisplay');
-        const remember = document.getElementById('rememberMe').checked;
+        const remember = document.getElementById('rememberMe').checked || localStorage.getItem(SESSION_KEY) === '1';
 
         if (enteredPin.length < 4) {
           errorEl.textContent = 'PIN minimal 4 digit';
@@ -1603,11 +3085,10 @@
           displayEl.classList.add('state-success');
           clearTimeout(pinResetTimer);
           pinResetTimer = setTimeout(() => {
-            const user = { username: 'admin', role: 'admin' };
-            saveSession(user, remember);
+            saveSession(remember, true);
             pinLocked = false;
             clearPinInput();
-            showApp(user);
+            showApp();
             showToast('Selamat datang, Admin!');
           }, 320);
         } else {
@@ -1626,27 +3107,43 @@
         }
       }
 
-      function getSavedSession() {
+      function isPinSessionExpired() {
         try {
-          const rawSession = sessionStorage.getItem(SESSION_KEY);
-          if (rawSession) return JSON.parse(rawSession);
-          const rawLocal = localStorage.getItem(SESSION_KEY);
-          if (rawLocal) return JSON.parse(rawLocal);
-          return null;
+          const pinAt = Number(localStorage.getItem(PIN_TIME_KEY) || 0);
+          if (!pinAt) return true;
+          return (Date.now() - pinAt) >= PIN_MAX_AGE_MS;
         } catch (err) {
-          return null;
+          return true;
         }
       }
 
-      function saveSession(user, remember) {
+      function hasSavedSession() {
+        try {
+          if (localStorage.getItem(SESSION_KEY) === '1') {
+            if (isPinSessionExpired()) {
+              clearSession();
+              return false;
+            }
+            return true;
+          }
+          return sessionStorage.getItem(SESSION_KEY) === '1';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function saveSession(remember, isFromPin) {
         try {
           sessionStorage.removeItem(SESSION_KEY);
           localStorage.removeItem(SESSION_KEY);
-          const payload = JSON.stringify(user);
           if (remember) {
-            localStorage.setItem(SESSION_KEY, payload);
+            localStorage.setItem(SESSION_KEY, '1');
+            if (isFromPin) {
+              localStorage.setItem(PIN_TIME_KEY, String(Date.now()));
+            }
           } else {
-            sessionStorage.setItem(SESSION_KEY, payload);
+            sessionStorage.setItem(SESSION_KEY, '1');
+            localStorage.removeItem(PIN_TIME_KEY);
           }
         } catch (err) {
           console.error('Gagal menyimpan sesi:', err);
@@ -1656,27 +3153,44 @@
       function clearSession() {
         try {
           sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(LAST_ACTIVE_KEY);
+          sessionStorage.removeItem(BIO_BG_KEY);
           localStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(PIN_TIME_KEY);
         } catch (err) {
           console.error('Gagal menghapus sesi:', err);
         }
       }
 
-      function showApp(user) {
-        currentUser = user;
+      function showApp() {
+        isLoggedIn = true;
         document.getElementById('loginScreen').classList.remove('active');
         document.getElementById('appShell').classList.remove('hidden');
+        const btnDisablePinEl = document.getElementById('btnDisablePin');
+        const hasPin = !!loadPin();
+        if (btnDisablePinEl) {
+          btnDisablePinEl.classList.toggle('hidden', !hasPin);
+        }
+        const oldPinEl = document.getElementById('oldPinInput');
+        if (oldPinEl && oldPinEl.parentElement) {
+          oldPinEl.parentElement.classList.toggle('hidden', !hasPin);
+        }
         updateBioUI();
         renderPeriodSelect();
         renderAll();
+        if (loadPin() && !isSessionRemembered()) {
+          markActivity();
+        } else {
+          clearTimeout(idleTimer);
+        }
       }
 
       function showLogin(triggerAutoBio) {
         if (!loadPin()) {
-          showApp({ username: 'admin', role: 'admin' });
+          showApp();
           return;
         }
-        currentUser = null;
+        isLoggedIn = false;
         document.getElementById('appShell').classList.add('hidden');
         document.getElementById('loginScreen').classList.add('active');
         document.getElementById('loginError').classList.remove('show');
@@ -1755,73 +3269,151 @@
         document.getElementById('statMax').textContent = formatRp(calc.omsetMax);
         document.getElementById('statMin').textContent = formatRp(calc.omsetMin);
 
+        const pct = Math.round((calc.hariTerisi / 30) * 100);
+        const defStat = getCurrentDef();
+        const elHeroOmset = document.getElementById('statHeroOmset');
+        if (elHeroOmset) elHeroOmset.textContent = formatRp(calc.totalOmset);
+        const elHeroPct = document.getElementById('statHeroPct');
+        if (elHeroPct) elHeroPct.textContent = `${pct}% hari terisi`;
+
+        const elStatPersen = document.getElementById('statTotalPersen');
+        if (elStatPersen) elStatPersen.textContent = formatRp(calc.totalPersen);
+        const elStatBersama = document.getElementById('statPengeluaranBersama');
+        if (elStatBersama) elStatBersama.textContent = formatRp(calc.pengeluaranBersama);
+        const elStatAlat = document.getElementById('statPengeluaranAlat');
+        if (elStatAlat) elStatAlat.textContent = formatRp(calc.pengeluaranAlat);
+        const elStatSisa = document.getElementById('statSisaBersih');
+        if (elStatSisa) elStatSisa.textContent = formatRp(calc.sisaBersih);
+
         document.getElementById('sewaBulanPreview').textContent = formatRp(calc.sewaBulan);
+        renderBtcChart();
       }
 
       function renderPeriodSelect() {
         const sel = document.getElementById('periodSelect');
+        if (!sel) return;
         sel.innerHTML = '';
-        PERIOD_DEFS.forEach((def, idx) => {
+        if (!hasActiveCycle()) {
+          const opt = document.createElement('option');
+          opt.value = '-1';
+          opt.textContent = 'Belum ada siklus — tambah di bawah';
+          sel.appendChild(opt);
+          return;
+        }
+        state.cycles.forEach((def, idx) => {
           const opt = document.createElement('option');
           opt.value = String(idx);
-          const endDate = addDays(def.start, 29).iso;
-          opt.textContent = `${def.name} (${def.start} s/d ${endDate})`;
+          opt.textContent = formatCycleOptionLabel(def);
           if (idx === state.activePeriodIndex) opt.selected = true;
           sel.appendChild(opt);
         });
       }
 
+      let omsetFilter = 'all';
+
       function renderOmsetTable() {
         const def = getCurrentDef();
-        const period = getCurrentPeriod();
-        const endDate = addDays(def.start, 29).iso;
-        document.getElementById('omsetRangeLabel').textContent = `${def.start} — ${endDate}`;
+        const rangeLabel = document.getElementById('omsetRangeLabel');
+        const list = document.getElementById('omsetList');
+        if (!list) return;
+        list.innerHTML = '';
 
-        const tbody = document.getElementById('omsetTbody');
-        tbody.innerHTML = '';
+        const elHeroTotal = document.getElementById('omsetHeroTotal');
+        const elHeroDays = document.getElementById('omsetHeroDays');
+        const elHeroPersen = document.getElementById('omsetHeroPersen');
+        const elHeroAvg = document.getElementById('omsetHeroAvg');
+        const elHeroProgress = document.getElementById('omsetHeroProgressFill');
+
+        if (!def) {
+          rangeLabel.textContent = 'Belum ada siklus diatur';
+          if (elHeroTotal) elHeroTotal.textContent = 'Rp0';
+          if (elHeroDays) elHeroDays.textContent = '0 / 30 hari';
+          if (elHeroPersen) elHeroPersen.textContent = 'Rp0';
+          if (elHeroAvg) elHeroAvg.textContent = 'Rp0';
+          if (elHeroProgress) elHeroProgress.style.width = '0%';
+
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Belum ada siklus aktif. Atur nama & tanggal mulai siklus di menu Pengaturan.';
+          list.appendChild(empty);
+          return;
+        }
+
+        const period = getCurrentPeriod();
+        const calc = calculatePeriod(period);
+        const endDate = addDays(def.start, 29).iso;
+        rangeLabel.textContent = `${def.name} • ${def.start} s/d ${endDate}`;
+
+        if (elHeroTotal) elHeroTotal.textContent = formatRp(calc.totalOmset);
+        if (elHeroDays) elHeroDays.textContent = `${calc.hariTerisi} / 30 hari`;
+        if (elHeroPersen) elHeroPersen.textContent = formatRp(calc.totalPersen);
+        if (elHeroAvg) elHeroAvg.textContent = formatRp(calc.rataRata);
+        if (elHeroProgress) {
+          const pct = Math.min(100, Math.max(0, Math.round((calc.hariTerisi / 30) * 100)));
+          elHeroProgress.style.width = `${pct}%`;
+        }
+
+        const nextEmptyIdx = period.omset.findIndex(v => (Number(v) || 0) === 0);
+        let renderedCount = 0;
 
         for (let i = 0; i < 30; i++) {
           const d = addDays(def.start, i);
           const omsetVal = Number(period.omset[i]) || 0;
+          const isFilled = omsetVal > 0;
 
-          const tr = document.createElement('tr');
-          const tdNo = document.createElement('td');
-          tdNo.textContent = String(i + 1);
+          if (omsetFilter === 'filled' && !isFilled) continue;
+          if (omsetFilter === 'empty' && isFilled) continue;
 
-          const tdDate = document.createElement('td');
-          tdDate.className = 'day-meta';
-          tdDate.innerHTML = `<strong>${d.iso}</strong><span class="day-name">${d.hari}</span>`;
+          renderedCount++;
+          const isNext = !isFilled && i === nextEmptyIdx;
 
-          const tdOmset = document.createElement('td');
-          tdOmset.className = 'num';
-          const input = document.createElement('input');
-          input.type = 'number';
-          input.inputMode = 'numeric';
-          input.min = '0';
-          input.className = 'omset-input';
-          input.placeholder = '0';
-          input.value = omsetVal > 0 ? String(omsetVal) : '';
-          input.setAttribute('aria-label', `Omset hari ${i + 1} tanggal ${d.iso}`);
+          const item = document.createElement('div');
+          item.className = 'omset-item ' + (isFilled ? 'filled' : (isNext ? 'next-day' : 'empty'));
 
-          const tdPersen = document.createElement('td');
-          tdPersen.className = 'num';
-          tdPersen.style.fontWeight = '600';
-          tdPersen.textContent = formatRp(omsetVal * 0.1);
 
-          input.addEventListener('input', () => {
-            const val = Number(input.value) || 0;
-            period.omset[i] = val;
-            tdPersen.textContent = formatRp(val * 0.1);
-            renderCalculations();
-            saveState();
+          const shortAmt = (v) => {
+            if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 1).replace('.', ',') + 'jt';
+            if (v >= 1000) return Math.round(v / 1000) + 'rb';
+            return String(v);
+          };
+          const dm = d.iso.split('-');
+          const dayNum = document.createElement('div');
+          dayNum.className = 'omset-grid-day';
+          dayNum.textContent = String(i + 1);
+
+          const dateMini = document.createElement('div');
+          dateMini.className = 'omset-grid-date';
+          dateMini.textContent = `${dm[2]}/${dm[1]}`;
+
+          const amtMini = document.createElement('div');
+          amtMini.className = 'omset-grid-amt';
+          amtMini.textContent = isFilled ? shortAmt(omsetVal) : (isNext ? 'Isi' : '-');
+
+          item.appendChild(dayNum);
+          item.appendChild(dateMini);
+          item.appendChild(amtMini);
+
+          item.setAttribute('role', 'button');
+          item.setAttribute('tabindex', '0');
+          item.setAttribute('aria-label', `Hari ${i + 1} (${d.iso})`);
+          item.addEventListener('click', () => openOmsetModal(i));
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openOmsetModal(i);
+            }
           });
 
-          tdOmset.appendChild(input);
-          tr.appendChild(tdNo);
-          tr.appendChild(tdDate);
-          tr.appendChild(tdOmset);
-          tr.appendChild(tdPersen);
-          tbody.appendChild(tr);
+          list.appendChild(item);
+        }
+
+        if (renderedCount === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = omsetFilter === 'filled'
+            ? 'Belum ada hari yang terisi omset.'
+            : 'Semua 30 hari sudah terisi penuh!';
+          list.appendChild(empty);
         }
       }
 
@@ -1833,110 +3425,78 @@
         if (!period.expenses.length) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.textContent = 'Belum ada catatan pengeluaran di periode ini. Tekan "+ Tambah Baris" untuk menambahkan.';
+          empty.innerHTML = 'Belum ada catatan pengeluaran di periode ini.<br><span style="font-size:12px;opacity:0.85;">Pilih tombol cepat di atas atau tekan <strong>+ Tambah</strong>.</span>';
           container.appendChild(empty);
           return;
         }
 
         period.expenses.forEach((exp, idx) => {
-          const item = document.createElement('div');
-          item.className = 'expense-item';
+          const alat = isAlatExpense(exp.keterangan);
+          const row = document.createElement('div');
+          row.className = 'expense-row-compact' + (alat ? ' is-alat' : '');
 
-          const top = document.createElement('div');
-          top.className = 'expense-row-top';
+          const left = document.createElement('div');
+          left.className = 'expense-row-left';
 
-          const badge = document.createElement('span');
-          const updateBadge = () => {
-            if (isAlatExpense(exp.keterangan)) {
-              badge.className = 'badge badge-bos';
-              badge.textContent = 'Potong Bos';
-            } else {
-              badge.className = 'badge badge-bersama';
-              badge.textContent = 'Pengeluaran Bersama';
-            }
-          };
-          updateBadge();
+          const title = document.createElement('div');
+          title.className = 'expense-row-title';
+          title.textContent = (exp.keterangan || '').trim() || 'Tanpa keterangan';
+
+          const sub = document.createElement('div');
+          sub.className = 'expense-row-sub';
+          const dateText = document.createTextNode(`${exp.tanggal || '-'} • `);
+          const tagSpan = document.createElement('span');
+          tagSpan.className = alat ? 'dot-alat' : 'dot-bersama';
+          tagSpan.textContent = alat ? 'Alat (Bos)' : 'Bersama';
+          sub.appendChild(dateText);
+          sub.appendChild(tagSpan);
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          const right = document.createElement('div');
+          right.className = 'expense-row-right';
+
+          const amt = document.createElement('div');
+          amt.className = 'expense-row-amount';
+          amt.textContent = formatRp(Number(exp.nominal) || 0);
 
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'btn btn-danger';
-          delBtn.textContent = 'Hapus';
-          delBtn.addEventListener('click', () => {
+          delBtn.className = 'btn-icon-del';
+          delBtn.textContent = '×';
+          delBtn.setAttribute('aria-label', 'Hapus');
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             period.expenses.splice(idx, 1);
             renderExpenseList();
             renderCalculations();
             saveState();
-            showToast('Baris pengeluaran dihapus');
+            showToast('Pengeluaran dihapus');
           });
 
-          top.appendChild(badge);
-          top.appendChild(delBtn);
+          right.appendChild(amt);
+          right.appendChild(delBtn);
 
-          const fields = document.createElement('div');
-          fields.className = 'expense-fields';
+          row.appendChild(left);
+          row.appendChild(right);
 
-          const fDate = document.createElement('div');
-          const lDate = document.createElement('label');
-          lDate.className = 'field-label';
-          lDate.textContent = 'Tanggal';
-          const iDate = document.createElement('input');
-          iDate.type = 'date';
-          iDate.value = exp.tanggal || '';
-          iDate.addEventListener('change', () => {
-            exp.tanggal = iDate.value;
-            saveState();
+          row.addEventListener('click', () => {
+            openExpenseModal(idx);
           });
-          fDate.appendChild(lDate);
-          fDate.appendChild(iDate);
 
-          const fKet = document.createElement('div');
-          const lKet = document.createElement('label');
-          lKet.className = 'field-label';
-          lKet.textContent = 'Keterangan';
-          const iKet = document.createElement('input');
-          iKet.type = 'text';
-          iKet.placeholder = 'Contoh: Listrik / Alat Alat / Sampah';
-          iKet.value = exp.keterangan || '';
-          iKet.addEventListener('input', () => {
-            exp.keterangan = iKet.value;
-            updateBadge();
-            renderCalculations();
-            saveState();
-          });
-          fKet.appendChild(lKet);
-          fKet.appendChild(iKet);
-
-          const fNom = document.createElement('div');
-          const lNom = document.createElement('label');
-          lNom.className = 'field-label';
-          lNom.textContent = 'Nominal (Rp)';
-          const iNom = document.createElement('input');
-          iNom.type = 'number';
-          iNom.inputMode = 'numeric';
-          iNom.min = '0';
-          iNom.placeholder = 'Kosong / 0';
-          iNom.value = (exp.nominal === '' || exp.nominal === null || exp.nominal === undefined) ? '' : String(exp.nominal);
-          iNom.addEventListener('input', () => {
-            exp.nominal = iNom.value === '' ? '' : (Number(iNom.value) || 0);
-            renderCalculations();
-            saveState();
-          });
-          fNom.appendChild(lNom);
-          fNom.appendChild(iNom);
-
-          fields.appendChild(fDate);
-          fields.appendChild(fKet);
-          fields.appendChild(fNom);
-
-          item.appendChild(top);
-          item.appendChild(fields);
-          container.appendChild(item);
+          container.appendChild(row);
         });
       }
 
       function renderAll() {
         const period = getCurrentPeriod();
-        document.getElementById('sewaTahunInput').value = String(period.sewaTahun);
+        const sewaInput = document.getElementById('sewaTahunInput');
+        if (sewaInput) {
+          sewaInput.disabled = !hasActiveCycle();
+          sewaInput.value = hasActiveCycle() ? formatNumberDots(period.sewaTahun) : '';
+          sewaInput.placeholder = hasActiveCycle() ? '15.000.000' : 'Buat siklus terlebih dahulu';
+        }
         renderOmsetTable();
         renderExpenseList();
         renderCalculations();
@@ -1974,6 +3534,7 @@
 
       document.getElementById('periodSelect').addEventListener('change', (e) => {
         state.activePeriodIndex = Number(e.target.value) || 0;
+        activeOmsetDayIdx = 0;
         saveState(false);
         renderAll();
       });
@@ -1993,17 +3554,18 @@
       });
 
       document.getElementById('btnAddExpense').addEventListener('click', () => {
-        const period = getCurrentPeriod();
-        period.expenses.push({ tanggal: '', keterangan: '', nominal: '' });
-        renderExpenseList();
-        renderCalculations();
-        saveState();
-        showToast('Baris pengeluaran ditambahkan');
+        openExpenseModal();
       });
 
       document.getElementById('sewaTahunInput').addEventListener('input', (e) => {
+        if (!hasActiveCycle()) {
+          showToast('Atur siklus terlebih dahulu di menu Pengaturan');
+          return;
+        }
+        const formatted = formatNumberDots(e.target.value);
+        e.target.value = formatted;
         const period = getCurrentPeriod();
-        period.sewaTahun = Number(e.target.value) || 0;
+        period.sewaTahun = parseNumberDots(formatted);
         renderCalculations();
         saveState();
       });
@@ -2014,7 +3576,7 @@
           const blob = new Blob([dataStr], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          const stamp = new Date().toISOString().split('T')[0];
+          const stamp = getDefaultStartIso();
           a.href = url;
           a.download = `Rekapan_Harian30Hari_Backup_${stamp}.json`;
           document.body.appendChild(a);
@@ -2030,6 +3592,10 @@
       document.getElementById('btnExportCsv').addEventListener('click', () => {
         try {
           const def = getCurrentDef();
+          if (!def) {
+            showToast('Belum ada siklus aktif untuk diekspor');
+            return;
+          }
           const period = getCurrentPeriod();
           const lines = ['No,Tanggal,Hari,Omset,Persen 10%'];
           for (let i = 0; i < 30; i++) {
@@ -2066,16 +3632,81 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            if (!parsed || !parsed.periods) {
+            if (
+              !parsed ||
+              typeof parsed !== 'object' ||
+              !parsed.periods ||
+              typeof parsed.periods !== 'object' ||
+              Array.isArray(parsed.periods) ||
+              (parsed.cycles !== undefined && !Array.isArray(parsed.cycles))
+            ) {
               showToast('Format file JSON tidak valid');
               return;
             }
-            openConfirm('Import Backup JSON', 'Data saat ini akan diganti dengan isi file backup. Lanjutkan?', () => {
-              state = parsed;
+            openConfirm('Import & Gabung JSON', 'Siklus dari file JSON akan digabung dengan siklus yang sudah ada dan diurutkan berdasarkan tanggal mulai. Lanjutkan?', () => {
+              const incomingCycles = Array.isArray(parsed.cycles) ? parsed.cycles : [];
+              const incomingPeriods = (parsed.periods && typeof parsed.periods === 'object') ? parsed.periods : {};
+
+              // Kumpulkan semua siklus yang sudah ada
+              const combined = state.cycles.map((c, idx) => {
+                const startIso = c.start || getDefaultStartIso();
+                return {
+                  cycle: { name: formatCycleNameFromDate(startIso) || c.name || `Siklus ${idx + 1}`, start: startIso },
+                  period: state.periods[idx] || createEmptyPeriod()
+                };
+              });
+
+              let addedCount = 0;
+              let updatedCount = 0;
+
+              incomingCycles.forEach((incCycle, idx) => {
+                if (!incCycle || !incCycle.start) return;
+                const incPeriod = incomingPeriods[idx] || createEmptyPeriod();
+                const existingIdx = combined.findIndex(item => item.cycle.start === incCycle.start);
+                const normalizedName = formatCycleNameFromDate(incCycle.start) || incCycle.name || `Siklus ${combined.length + 1}`;
+                if (existingIdx >= 0) {
+                  // Jika tanggal mulai sudah ada, perbarui data siklus tersebut
+                  combined[existingIdx] = {
+                    cycle: { name: normalizedName, start: incCycle.start },
+                    period: incPeriod
+                  };
+                  updatedCount++;
+                } else {
+                  combined.push({
+                    cycle: { name: normalizedName, start: incCycle.start },
+                    period: incPeriod
+                  });
+                  addedCount++;
+                }
+              });
+
+              // Urutkan kronologis dari tanggal mulai paling awal (bulan lalu di depan, bulan ini di belakang)
+              const activeStartBefore = hasActiveCycle() ? getCurrentDef().start : null;
+              combined.sort((a, b) => String(a.cycle.start || '').localeCompare(String(b.cycle.start || '')));
+
+              const newCycles = [];
+              const newPeriods = {};
+              combined.forEach((item, i) => {
+                newCycles.push(item.cycle);
+                newPeriods[i] = item.period;
+              });
+
+              state.cycles = newCycles;
+              state.periods = newPeriods;
+
+              // Pertahankan siklus aktif sebelumnya jika ada, atau arahkan ke siklus yang baru diimpor
+              if (activeStartBefore) {
+                const keptIdx = state.cycles.findIndex(c => c.start === activeStartBefore);
+                state.activePeriodIndex = keptIdx >= 0 ? keptIdx : Math.max(0, state.cycles.length - 1);
+              } else {
+                state.activePeriodIndex = state.cycles.length > 0 ? state.cycles.length - 1 : -1;
+              }
+
               saveState(false);
+              loadState();
               renderPeriodSelect();
               renderAll();
-              showToast('Data backup berhasil diimpor');
+              showToast(`Berhasil digabung: ${addedCount} siklus baru, ${updatedCount} diperbarui`);
             });
           } catch (err) {
             showToast('Gagal membaca file JSON');
@@ -2085,12 +3716,14 @@
       });
 
       document.getElementById('btnReset').addEventListener('click', () => {
-        openConfirm('Reset Data Awal', 'Semua perubahan akan dihapus dan dikembalikan ke data awal. Lanjutkan?', () => {
+        openConfirm('Reset Data Awal', 'Semua perubahan akan dihapus dan dikembalikan ke kondisi kosong. Lanjutkan?', () => {
           localStorage.removeItem(STORAGE_KEY);
-          // loadState();
+          localStorage.removeItem(SETUP_DONE_KEY);
+          state = { activePeriodIndex: -1, cycles: [], periods: {} };
+          loadState();
           renderPeriodSelect();
           renderAll();
-          showToast('Data dikembalikan ke awal');
+          showToast('Data dikosongkan. Silakan atur siklus di Pengaturan');
         });
       });
 
@@ -2121,12 +3754,6 @@
             submitPin();
           }
         });
-      });
-
-      document.getElementById('btnLogout').addEventListener('click', () => {
-        clearSession();
-        showLogin(false);
-        showToast('Anda telah keluar');
       });
 
       const btnBioLogin = document.getElementById('btnBiometricLogin');
@@ -2180,18 +3807,720 @@
         oldPinEl.value = '';
         newPinEl.value = '';
         confirmPinEl.value = '';
-        showToast('PIN login berhasil disimpan'); if (document.getElementById('btnDisablePin')) document.getElementById('btnDisablePin').classList.remove('hidden');
+        showToast('PIN login berhasil disimpan');
+        if (document.getElementById('btnDisablePin')) {
+          document.getElementById('btnDisablePin').classList.remove('hidden');
+        }
+        if (oldPinEl && oldPinEl.parentElement) {
+          oldPinEl.parentElement.classList.remove('hidden');
+        }
+      });
+
+      const btnDisablePin = document.getElementById('btnDisablePin');
+      if (btnDisablePin) {
+        btnDisablePin.addEventListener('click', () => {
+          openConfirm(
+            'Matikan Kunci PIN',
+            'Kunci PIN dan sidik jari akan dimatikan. Siapa saja yang membuka aplikasi dapat langsung masuk. Lanjutkan?',
+            () => {
+              localStorage.removeItem(AUTH_PIN_KEY);
+              localStorage.removeItem(BIO_ENABLED_KEY);
+              localStorage.removeItem(BIO_CRED_ID_KEY);
+              updateBioUI();
+              btnDisablePin.classList.add('hidden');
+              const oldPinEl = document.getElementById('oldPinInput');
+              const newPinEl = document.getElementById('newPinInput');
+              const confirmPinEl = document.getElementById('confirmPinInput');
+              if (oldPinEl) {
+                oldPinEl.value = '';
+                if (oldPinEl.parentElement) oldPinEl.parentElement.classList.add('hidden');
+              }
+              if (newPinEl) newPinEl.value = '';
+              if (confirmPinEl) confirmPinEl.value = '';
+              showToast('Kunci PIN & Sidik Jari dimatikan');
+            }
+          );
+        });
+      }
+
+      // Dukungan keyboard fisik untuk halaman Login PIN
+      document.addEventListener('keydown', (e) => {
+        const loginEl = document.getElementById('loginScreen');
+        if (!loginEl || !loginEl.classList.contains('active') || pinLocked) return;
+        const errorEl = document.getElementById('loginError');
+        if (/^[0-9]$/.test(e.key)) {
+          if (enteredPin.length < 6) {
+            enteredPin += e.key;
+            errorEl.classList.remove('show');
+            renderPinDots();
+            if (enteredPin.length === loadPin().length) {
+              submitPin();
+            }
+          }
+        } else if (e.key === 'Backspace') {
+          if (enteredPin.length > 0) {
+            enteredPin = enteredPin.slice(0, -1);
+            errorEl.classList.remove('show');
+            renderPinDots();
+          }
+        } else if (e.key === 'Enter') {
+          submitPin();
+        }
+      });
+
+
+      // Pengaturan Tema (Dark Mode / Light Mode)
+      const THEME_KEY = 'rekapan_harian_theme_v1';
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+          sun.classList.toggle('hidden', !isDark);
+          moon.classList.toggle('hidden', isDark);
+        }
+      }
+
+      function initTheme() {
+        let saved = '';
+        try { saved = localStorage.getItem(THEME_KEY) || ''; } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          saved = 'dark';
+        }
+        applyTheme(saved || 'light');
+      }
+
+      const btnThemeToggle = document.getElementById('btnThemeToggle');
+      if (btnThemeToggle) {
+        btnThemeToggle.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        });
+      }
+
+
+      // Toggle Ringkasan di Beranda (default hanya tampilkan Bagian Anda & Bagian Bos)
+      const btnToggleSummary = document.getElementById('btnToggleSummary');
+      const summaryGrid = document.getElementById('summaryGrid');
+      const summaryToggleText = document.getElementById('summaryToggleText');
+      if (btnToggleSummary && summaryGrid && summaryToggleText) {
+        btnToggleSummary.addEventListener('click', () => {
+          const isCompact = summaryGrid.classList.toggle('compact');
+          summaryToggleText.textContent = isCompact ? 'Lihat Semua' : 'Ringkas';
+        });
+      }
+
+      // Poin 3: Tambah Cepat Pengeluaran (Chip) -> buka popup
+      document.querySelectorAll('[data-quick-exp]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const label = chip.getAttribute('data-quick-exp') || '';
+          openExpenseModal(undefined, label);
+        });
+      });
+
+
+
+      // Kelola Siklus (Tambah / Hapus)
+      const newCycleStartEl = document.getElementById('newCycleStart');
+      const newCycleNameEl = document.getElementById('newCycleName');
+      if (newCycleStartEl && newCycleNameEl) {
+        newCycleStartEl.addEventListener('change', () => {
+          if (!(newCycleNameEl.value || '').trim()) {
+            const autoName = formatCycleNameFromDate(newCycleStartEl.value);
+            if (autoName) newCycleNameEl.value = autoName;
+          }
+        });
+      }
+
+      const btnAddCycle = document.getElementById('btnAddCycle');
+      if (btnAddCycle) {
+        btnAddCycle.addEventListener('click', () => {
+          const nameInput = document.getElementById('newCycleName');
+          const startInput = document.getElementById('newCycleStart');
+          const nextNum = state.cycles.length + 1;
+          const name = (nameInput.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
+          const start = (startInput.value || '').trim();
+          if (!start) {
+            showToast('Pilih tanggal mulai siklus terlebih dahulu');
+            return;
+          }
+
+          const newIdx = state.cycles.length;
+          state.cycles.push({ name, start });
+          state.periods[newIdx] = createEmptyPeriod();
+          state.activePeriodIndex = newIdx;
+
+          nameInput.value = '';
+          startInput.value = '';
+          activeOmsetDayIdx = 0;
+          saveState();
+          renderPeriodSelect();
+          renderAll();
+          showToast(`Siklus "${name}" (${start}) aktif & tersinkron`);
+          const berandaNavBtn = document.querySelector('.bottom-nav .tab-btn[data-tab="tab-beranda"]');
+          if (berandaNavBtn) berandaNavBtn.click();
+        });
+      }
+
+      const btnDeleteCycle = document.getElementById('btnDeleteCycle');
+      if (btnDeleteCycle) {
+        btnDeleteCycle.addEventListener('click', () => {
+          if (state.cycles.length <= 1) {
+            showToast('Minimal harus ada 1 siklus aktif');
+            return;
+          }
+          const activeDef = getCurrentDef();
+          openConfirm('Hapus Siklus', `Siklus "${activeDef.name}" beserta semua isinya akan dihapus. Lanjutkan?`, () => {
+            const delIdx = state.activePeriodIndex;
+            state.cycles.splice(delIdx, 1);
+
+            const newPeriods = {};
+            let pCursor = 0;
+            for (let i = 0; i < state.cycles.length + 1; i++) {
+              if (i === delIdx) continue;
+              newPeriods[pCursor] = state.periods[i] || createEmptyPeriod();
+              pCursor++;
+            }
+            state.periods = newPeriods;
+            state.activePeriodIndex = Math.max(0, Math.min(delIdx, state.cycles.length - 1));
+            activeOmsetDayIdx = 0;
+
+            saveState();
+            renderPeriodSelect();
+            renderAll();
+            showToast(`Siklus "${activeDef.name}" dihapus`);
+          });
+        });
+      }
+
+      // Popup Modal Input Omset
+      const omsetModal = document.getElementById('omsetModal');
+      const omsetModalDayLabel = document.getElementById('omsetModalDayLabel');
+      const omsetModalInput = document.getElementById('omsetModalInput');
+      const omsetModalPersenPreview = document.getElementById('omsetModalPersenPreview');
+      let activeOmsetDayIdx = 0;
+
+      function syncOmsetModalPreview() {
+        const val = parseNumberDots(omsetModalInput.value);
+        omsetModalPersenPreview.textContent = formatRp(val * 0.1);
+      }
+
+      function openOmsetModal(defaultDayIdx) {
+        const def = getCurrentDef();
+        if (!def) {
+          openSetCycleModal(() => openOmsetModal(defaultDayIdx));
+          return;
+        }
+        const period = getCurrentPeriod();
+        let targetIdx = (typeof defaultDayIdx === 'number') ? defaultDayIdx : -1;
+
+        if (targetIdx < 0) {
+          // Selalu mulai dari hari pertama siklus yang masih kosong (sesuai urutan siklus)
+          targetIdx = period.omset.findIndex(v => (Number(v) || 0) === 0);
+          if (targetIdx < 0) {
+            openConfirm(
+              'Peringatan: Siklus 30 Hari Penuh',
+              'Semua 30 hari pada siklus "' + def.name + '" sudah terisi penuh. Anda tidak bisa menambah omset lagi ke siklus ini. Buat siklus baru sekarang?',
+              () => {
+                openSetCycleModal(() => openOmsetModal(0), true);
+              }
+            );
+            return;
+          }
+        }
+
+        activeOmsetDayIdx = targetIdx;
+        const d = addDays(def.start, targetIdx);
+        if (omsetModalDayLabel) {
+          omsetModalDayLabel.textContent = `${def.name} • Hari ${targetIdx + 1} — ${d.iso} (${d.hari})`;
+        }
+        const curVal = Number(period.omset[targetIdx]) || 0;
+        omsetModalInput.value = curVal > 0 ? formatNumberDots(curVal) : '';
+        syncOmsetModalPreview();
+        omsetModal.classList.add('open');
+        setTimeout(() => omsetModalInput.focus(), 120);
+      }
+
+      function closeOmsetModal() {
+        omsetModal.classList.remove('open');
+      }
+
+      if (omsetModalInput) {
+        omsetModalInput.addEventListener('input', () => {
+          omsetModalInput.value = formatNumberDots(omsetModalInput.value);
+          syncOmsetModalPreview();
+        });
+        omsetModalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('omsetModalSave').click();
+          }
+        });
+      }
+
+      const btnBerandaInputOmset = document.getElementById('btnBerandaInputOmset');
+      if (btnBerandaInputOmset) {
+        btnBerandaInputOmset.addEventListener('click', () => openOmsetModal());
+      }
+
+
+
+      const omsetModalCancel = document.getElementById('omsetModalCancel');
+      if (omsetModalCancel) {
+        omsetModalCancel.addEventListener('click', closeOmsetModal);
+      }
+
+      const omsetModalSave = document.getElementById('omsetModalSave');
+      if (omsetModalSave) {
+        omsetModalSave.addEventListener('click', () => {
+          const idx = activeOmsetDayIdx;
+          const val = parseNumberDots(omsetModalInput.value);
+          const period = getCurrentPeriod();
+          const def = getCurrentDef();
+          period.omset[idx] = val;
+          saveState();
+          renderOmsetTable();
+          renderCalculations();
+          closeOmsetModal();
+          const d = addDays(def.start, idx);
+          showToast(`Omset ${d.iso} tersimpan: ${formatRp(val)}`);
+        });
+      }
+
+      // Popup Modal Catat Pengeluaran
+      const expenseModal = document.getElementById('expenseModal');
+      const expenseModalDate = document.getElementById('expenseModalDate');
+      const expenseModalKet = document.getElementById('expenseModalKet');
+      const expenseModalNominal = document.getElementById('expenseModalNominal');
+
+      let editingExpenseIdx = -1;
+      function openExpenseModal(editIdx, presetKet) {
+        const def = getCurrentDef();
+        if (!def) {
+          openSetCycleModal(() => openExpenseModal(editIdx, presetKet));
+          return;
+        }
+        const titleEl = document.getElementById('expenseModalTitle');
+        const period = getCurrentPeriod();
+        if (typeof editIdx === 'number' && editIdx >= 0 && period.expenses[editIdx]) {
+          editingExpenseIdx = editIdx;
+          const exp = period.expenses[editIdx];
+          if (titleEl) titleEl.textContent = 'Edit Pengeluaran';
+          expenseModalDate.value = exp.tanggal || def.start || getDefaultStartIso();
+          expenseModalKet.value = exp.keterangan || '';
+          expenseModalNominal.value = (exp.nominal === '' || exp.nominal === null || exp.nominal === undefined) ? '' : formatNumberDots(exp.nominal);
+        } else {
+          editingExpenseIdx = -1;
+          if (titleEl) titleEl.textContent = 'Catat Pengeluaran';
+          expenseModalDate.value = def.start || getDefaultStartIso();
+          expenseModalKet.value = presetKet || '';
+          expenseModalNominal.value = '';
+        }
+        expenseModal.classList.add('open');
+        setTimeout(() => (presetKet ? expenseModalNominal : expenseModalKet).focus(), 120);
+      }
+
+      function closeExpenseModal() {
+        expenseModal.classList.remove('open');
+      }
+
+      if (expenseModalNominal) {
+        expenseModalNominal.addEventListener('input', () => {
+          expenseModalNominal.value = formatNumberDots(expenseModalNominal.value);
+        });
+      }
+
+      document.querySelectorAll('[data-modal-exp]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          expenseModalKet.value = chip.getAttribute('data-modal-exp') || '';
+          expenseModalNominal.focus();
+        });
+      });
+
+      const btnBerandaInputExpense = document.getElementById('btnBerandaInputExpense');
+      if (btnBerandaInputExpense) {
+        btnBerandaInputExpense.addEventListener('click', openExpenseModal);
+      }
+
+      const expenseModalCancel = document.getElementById('expenseModalCancel');
+      if (expenseModalCancel) {
+        expenseModalCancel.addEventListener('click', closeExpenseModal);
+      }
+
+      const expenseModalSave = document.getElementById('expenseModalSave');
+      if (expenseModalSave) {
+        expenseModalSave.addEventListener('click', () => {
+          const ket = (expenseModalKet.value || '').trim();
+          const nom = parseNumberDots(expenseModalNominal.value);
+          const tgl = expenseModalDate.value || getDefaultStartIso();
+          if (!ket && nom <= 0) {
+            showToast('Isi keterangan atau nominal pengeluaran');
+            return;
+          }
+          const period = getCurrentPeriod();
+          if (editingExpenseIdx >= 0 && period.expenses[editingExpenseIdx]) {
+            period.expenses[editingExpenseIdx] = { tanggal: tgl, keterangan: ket, nominal: nom > 0 ? nom : 0 };
+          } else {
+            period.expenses.push({ tanggal: tgl, keterangan: ket, nominal: nom > 0 ? nom : 0 });
+          }
+          editingExpenseIdx = -1;
+          saveState();
+          renderExpenseList();
+          renderCalculations();
+          closeExpenseModal();
+          showToast(`Pengeluaran "${ket || 'Tanpa keterangan'}" tersimpan`);
+        });
+      }
+
+      // Popup Modal Set Siklus (otomatis muncul saat belum ada siklus ketika klik Input Omset / Catat Pengeluaran)
+      const setCycleModal = document.getElementById('setCycleModal');
+      const setCycleModalName = document.getElementById('setCycleModalName');
+      const setCycleModalStart = document.getElementById('setCycleModalStart');
+      let afterSetCycleCallback = null;
+      if (setCycleModalStart && setCycleModalName) {
+        setCycleModalStart.addEventListener('change', () => {
+          if (!(setCycleModalName.value || '').trim()) {
+            const autoName = formatCycleNameFromDate(setCycleModalStart.value);
+            if (autoName) setCycleModalName.value = autoName;
+          }
+        });
+      }
+
+      function openSetCycleModal(onDone, isCycleFull) {
+        afterSetCycleCallback = (typeof onDone === 'function') ? onDone : null;
+        const titleEl = document.getElementById('setCycleModalTitle');
+        const descEl = setCycleModal ? setCycleModal.querySelector('p') : null;
+        if (isCycleFull) {
+          if (titleEl) titleEl.textContent = 'Siklus 30 Hari Sudah Penuh';
+          if (descEl) descEl.textContent = 'Semua 30 hari pada siklus aktif sudah terisi. Buat siklus baru sekarang untuk lanjut mencatat omset.';
+        } else {
+          if (titleEl) titleEl.textContent = 'Atur Siklus Terlebih Dahulu';
+          if (descEl) descEl.textContent = 'Belum ada siklus aktif. Buat siklus 30 hari sekarang untuk langsung mulai mencatat.';
+        }
+        if (setCycleModalName) setCycleModalName.value = '';
+        if (setCycleModalStart) setCycleModalStart.value = '';
+        if (setCycleModal) {
+          setCycleModal.classList.add('open');
+          setTimeout(() => { if (setCycleModalName) setCycleModalName.focus(); }, 120);
+        }
+      }
+
+      function closeSetCycleModal() {
+        if (setCycleModal) setCycleModal.classList.remove('open');
+        afterSetCycleCallback = null;
+      }
+
+      const setCycleModalCancel = document.getElementById('setCycleModalCancel');
+      if (setCycleModalCancel) {
+        setCycleModalCancel.addEventListener('click', closeSetCycleModal);
+      }
+
+      const setCycleModalSave = document.getElementById('setCycleModalSave');
+      if (setCycleModalSave) {
+        setCycleModalSave.addEventListener('click', () => {
+          const nextNum = state.cycles.length + 1;
+          const name = (setCycleModalName.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
+          const start = (setCycleModalStart.value || '').trim();
+          if (!start) {
+            showToast('Pilih tanggal mulai siklus terlebih dahulu');
+            return;
+          }
+          const newIdx = state.cycles.length;
+          state.cycles.push({ name, start });
+          state.periods[newIdx] = createEmptyPeriod();
+          state.activePeriodIndex = newIdx;
+          activeOmsetDayIdx = 0;
+          saveState();
+          renderPeriodSelect();
+          renderAll();
+          const cb = afterSetCycleCallback;
+          closeSetCycleModal();
+          showToast(`Siklus "${name}" (${start}) aktif`);
+          if (typeof cb === 'function') cb();
+        });
+      }
+
+      // Tutup modal saat klik area backdrop
+      [
+        { el: document.getElementById('confirmModal'), close: closeConfirm },
+        { el: document.getElementById('omsetModal'), close: closeOmsetModal },
+        { el: document.getElementById('expenseModal'), close: closeExpenseModal },
+        { el: document.getElementById('setCycleModal'), close: closeSetCycleModal }
+      ].forEach(({ el, close }) => {
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          if (e.target === el) close();
+        });
+      });
+
+      // Tutup modal aktif dengan tombol Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('confirmModal').classList.contains('open')) closeConfirm();
+        else if (document.getElementById('omsetModal').classList.contains('open')) closeOmsetModal();
+        else if (document.getElementById('expenseModal').classList.contains('open')) closeExpenseModal();
+        else if (document.getElementById('setCycleModal').classList.contains('open')) closeSetCycleModal();
+      });
+
+
+      // Grafik Statistik gaya Bitcoin / TradingView
+      let btcTimeframe = 30;
+      let btcPointsCache = [];
+
+      function renderBtcChart() {
+        const svg = document.getElementById('btcChartSvg');
+        const priceEl = document.getElementById('btcFocusPrice');
+        const dateEl = document.getElementById('btcFocusDate');
+        const cycleEl = document.getElementById('btcCycleName');
+        const badgeEl = document.getElementById('btcTrendBadge');
+        if (!svg || !priceEl || !dateEl || !badgeEl) return;
+
+        const def = getCurrentDef();
+        const period = getCurrentPeriod();
+        const rawOmset = period.omset.map(v => Number(v) || 0);
+        const startIdx = Math.max(0, 30 - btcTimeframe);
+        const slice = rawOmset.slice(startIdx);
+
+        if (cycleEl) {
+          cycleEl.textContent = def ? `${def.name.toUpperCase()} / ${btcTimeframe}H` : `OMSET / ${btcTimeframe}H`;
+        }
+
+        const totalSlice = slice.reduce((a, b) => a + b, 0);
+        const activeSlice = slice.filter(v => v > 0);
+        const latestVal = activeSlice.length > 0 ? activeSlice[activeSlice.length - 1] : 0;
+        const firstActiveVal = activeSlice.length > 0 ? activeSlice[0] : 0;
+
+        let trendPct = 0;
+        let trendClass = 'flat';
+        let trendText = '0.0%';
+        let strokeColor = '#14b8a6';
+        let gradColor = '#14b8a6';
+
+        if (activeSlice.length >= 2 && firstActiveVal > 0) {
+          trendPct = ((latestVal - firstActiveVal) / firstActiveVal) * 100;
+          if (trendPct >= 0) {
+            trendClass = 'up';
+            trendText = `+${trendPct.toFixed(1)}%`;
+            strokeColor = '#10b981';
+            gradColor = '#10b981';
+          } else {
+            trendClass = 'down';
+            trendText = `${trendPct.toFixed(1)}%`;
+            strokeColor = '#ef4444';
+            gradColor = '#ef4444';
+          }
+        } else if (latestVal > 0) {
+          trendClass = 'up';
+          trendText = 'Aktif';
+          strokeColor = '#10b981';
+          gradColor = '#10b981';
+        }
+
+        badgeEl.className = `btc-trend-badge ${trendClass}`;
+        badgeEl.textContent = trendText;
+        priceEl.textContent = formatRp(totalSlice);
+        dateEl.textContent = def ? `Total ${btcTimeframe} hari • Geser grafik untuk detail` : 'Belum ada siklus aktif';
+
+        const W = 360;
+        const H = 200;
+        const padT = 14;
+        const padB = 18;
+        const padL = 4;
+        const padR = 4;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxV = Math.max(...slice, 1);
+        const minV = 0;
+        const stepX = slice.length > 1 ? plotW / (slice.length - 1) : plotW;
+
+        btcPointsCache = slice.map((val, i) => {
+          const dayIdx = startIdx + i;
+          const x = padL + i * stepX;
+          const y = padT + plotH - ((val - minV) / (maxV - minV || 1)) * plotH;
+          const label = def ? `${addDays(def.start, dayIdx).iso} (Hari ${dayIdx + 1})` : `Hari ${dayIdx + 1}`;
+          return { x, y, val, label };
+        });
+
+        const linePath = btcPointsCache.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L${(padL + plotW).toFixed(1)},${(padT + plotH).toFixed(1)} L${padL.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        const gridLines = [0.25, 0.5, 0.75].map(r => {
+          const gy = (padT + plotH * r).toFixed(1);
+          return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />`;
+        }).join('');
+
+        const lastPt = btcPointsCache[btcPointsCache.length - 1];
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="btcAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${gradColor}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${gradColor}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaPath}" fill="url(#btcAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line id="btcCrosshair" x1="${lastPt.x.toFixed(1)}" y1="${padT}" x2="${lastPt.x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+          <circle id="btcDot" cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4.5" fill="${strokeColor}" stroke="var(--surface)" stroke-width="2" />
+        `;
+      }
+
+      function handleBtcScrub(clientX) {
+        const wrap = document.getElementById('btcChartWrap');
+        const dot = document.getElementById('btcDot');
+        const ch = document.getElementById('btcCrosshair');
+        const priceEl = document.getElementById('btcFocusPrice');
+        const dateEl = document.getElementById('btcFocusDate');
+        if (!wrap || !btcPointsCache.length) return;
+        const rect = wrap.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (clientX - rect.left) / (rect.width || 1)));
+        const idx = Math.round(relX * (btcPointsCache.length - 1));
+        const pt = btcPointsCache[idx];
+        if (!pt) return;
+        if (dot) {
+          dot.setAttribute('cx', pt.x.toFixed(1));
+          dot.setAttribute('cy', pt.y.toFixed(1));
+        }
+        if (ch) {
+          ch.setAttribute('x1', pt.x.toFixed(1));
+          ch.setAttribute('x2', pt.x.toFixed(1));
+          ch.setAttribute('opacity', '0.8');
+        }
+        if (priceEl) priceEl.textContent = formatRp(pt.val);
+        if (dateEl) dateEl.textContent = pt.label;
+      }
+
+      const btcWrap = document.getElementById('btcChartWrap');
+      if (btcWrap) {
+        btcWrap.addEventListener('pointermove', (e) => {
+          handleBtcScrub(e.clientX);
+        });
+        btcWrap.addEventListener('pointerdown', (e) => {
+          handleBtcScrub(e.clientX);
+        });
+        btcWrap.addEventListener('pointerleave', () => {
+          renderBtcChart();
+        });
+      }
+
+
+
+      // Filter Omset (Semua / Terisi / Kosong)
+      document.querySelectorAll('[data-omset-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          omsetFilter = btn.getAttribute('data-omset-filter') || 'all';
+          document.querySelectorAll('[data-omset-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderOmsetTable();
+        });
+      });
+
+      // Auto-lock 5 menit tanpa aktivitas jika "Ingat saya" tidak dicentang
+      const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+      const LAST_ACTIVE_KEY = 'rekapan_harian_last_active_v1';
+      let idleTimer = null;
+
+      function isSessionRemembered() {
+        try {
+          return localStorage.getItem(SESSION_KEY) === '1';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function markActivity() {
+        if (!isLoggedIn || !loadPin()) return;
+        try {
+          sessionStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
+        } catch (err) {}
+        resetIdleTimer();
+      }
+
+      function lockDueToIdle() {
+        if (!isLoggedIn || !loadPin() || isSessionRemembered()) return;
+        clearTimeout(idleTimer);
+        clearSession();
+        showLogin(true);
+        showToast('Sesi berakhir (5 menit tanpa aktivitas), masukkan PIN');
+      }
+
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        if (!isLoggedIn || !loadPin() || isSessionRemembered()) return;
+        idleTimer = setTimeout(lockDueToIdle, IDLE_TIMEOUT_MS);
+      }
+
+      function checkIdleExpired() {
+        if (!loadPin() || isSessionRemembered()) return false;
+        try {
+          const last = Number(sessionStorage.getItem(LAST_ACTIVE_KEY) || 0);
+          if (last > 0 && (Date.now() - last) >= IDLE_TIMEOUT_MS) {
+            return true;
+          }
+        } catch (err) {}
+        return false;
+      }
+
+      ['click', 'touchstart', 'keydown', 'input', 'scroll'].forEach(evtName => {
+        document.addEventListener(evtName, markActivity, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && isLoggedIn && loadPin()) {
+          try {
+            const now = String(Date.now());
+            sessionStorage.setItem(LAST_ACTIVE_KEY, now);
+            sessionStorage.setItem(BIO_BG_KEY, now);
+          } catch (err) {}
+        } else if (document.visibilityState === 'visible' && loadPin()) {
+          const remembered = isSessionRemembered();
+          if (remembered) {
+            if (isPinSessionExpired()) {
+              clearSession();
+              showLogin(false);
+              showToast('Sesi PIN 24 jam berakhir, silakan masukkan PIN');
+              return;
+            }
+            const bgAt = Number(sessionStorage.getItem(BIO_BG_KEY) || 0);
+            sessionStorage.removeItem(BIO_BG_KEY);
+            if (isLoggedIn && isBioEnabled() && bgAt > 0 && (Date.now() - bgAt) >= BIO_GRACE_MS) {
+              // Kunci layar sementara, minta sidik jari (sesi PIN 24 jam tetap terjaga)
+              showLogin(true);
+              return;
+            }
+          } else if (isLoggedIn && checkIdleExpired()) {
+            lockDueToIdle();
+            return;
+          }
+
+          if (!isLoggedIn && isBioEnabled()) {
+            setTimeout(() => authenticateWithBiometric(true), 300);
+          } else if (isLoggedIn) {
+            resetIdleTimer();
+          }
+        }
       });
 
       // Inisialisasi
-      // loadState();
+      initTheme();
+      loadState();
       renderPinDots();
       updateBioUI();
-      const savedSession = getSavedSession();
-      if (savedSession && savedSession.role === 'admin') {
-        showApp(savedSession);
+      if (!loadPin()) {
+        showApp();
+      } else if (hasSavedSession()) {
+        if (isSessionRemembered() && isBioEnabled()) {
+          // Aplikasi baru dibuka dari closed: minta sidik jari, tapi sesi PIN 24 jam tetap aktif
+          showLogin(true);
+        } else {
+          showApp();
+        }
       } else {
-        if (!loadPin()) { showApp({ username: "admin", role: "admin" }); } else { showLogin(true); }
+        showLogin(true);
       }
     })();
   </script>
