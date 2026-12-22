@@ -2024,7 +2024,661 @@
     .settings-icon, .stat-tile-icon {
       border-radius: 12px;
     }
+    /* === Beranda Upgrade (Status Siklus, Ringkasan 2x2, Aktivitas Terakhir) === */
+    .summary-grid.compact .stat-card:not(.highlight):not(.compact-keep) {
+      display: none;
+    }
+    .summary-grid.compact {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .home-cycle-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .home-cycle-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+    .home-cycle-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .home-cycle-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+    }
+    .home-cycle-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .home-cycle-range {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .home-cycle-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-cycle-progress {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .home-cycle-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+    .home-cycle-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .home-cycle-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .home-cycle-actions .btn {
+      padding: 10px 12px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+    .home-cycle-actions .btn-hero-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+    }
+    .home-cycle-actions .btn-hero-primary:active {
+      background: #f0fdfa;
+    }
+    .home-cycle-actions .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .home-cycle-actions .btn-hero-secondary:active {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    /* Ratakan warna kartu Bagian Anda / Bagian Bos di Beranda (bukan blok hijau penuh) */
+    #tab-beranda .stat-card.highlight {
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    #tab-beranda .stat-card.highlight .label {
+      color: var(--muted);
+    }
+    #tab-beranda .stat-card.highlight .value {
+      color: var(--primary);
+    }
+    #tab-beranda .stat-card.highlight .sub-note {
+      color: var(--muted);
+    }
+    [data-theme="dark"] #tab-beranda .stat-card.highlight {
+      background: var(--surface-muted);
+      border-color: rgba(20, 184, 166, 0.28);
+    }
+    [data-theme="dark"] #tab-beranda .stat-card.highlight .value {
+      color: var(--primary-light);
+    }
+    .home-cycle-next {
+      opacity: 0.94;
+      font-weight: 600;
+    }
+    .btn-home-fill {
+      border: none;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-home-fill:active {
+      transform: scale(0.96);
+    }
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+    }
+    .recent-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+    .recent-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .recent-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .recent-icon.omset {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .recent-icon.expense {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .recent-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .recent-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .recent-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .recent-amt {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .recent-amt.omset {
+      color: var(--primary);
+    }
+    [data-theme="dark"] .recent-amt.omset {
+      color: var(--primary-light);
+    }
+    /* === End Beranda Upgrade === */
+    /* Settings Menu List (Berderet ke Bawah + Sub-halaman / Drawer Style) */
+    .settings-menu-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .settings-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .settings-menu-item:last-child {
+      border-bottom: none;
+    }
+    .settings-menu-item:active {
+      background: var(--surface-muted);
+    }
+    .settings-menu-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .settings-menu-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+    .settings-menu-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .settings-menu-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .settings-menu-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .settings-menu-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .settings-menu-divider {
+      height: 8px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-subpage {
+      display: none;
+    }
+    .settings-subpage.active {
+      display: block;
+    }
+    .settings-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-settings-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-settings-back svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .btn-settings-back:active {
+      background: var(--surface-muted);
+    }
+    .settings-back-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    /* Compact Header + Garis 3 ke Beranda */
+    header {
+      padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left));
+    }
+    .header-top {
+      margin-bottom: 0;
+      flex-wrap: nowrap;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .btn-menu-home {
+      border: none;
+      background: transparent;
+      width: 34px;
+      height: 34px;
+      margin-left: -6px;
+      flex-shrink: 0;
+    }
+    .btn-menu-home:active {
+      background: var(--surface-muted);
+    }
+    .btn-menu-home svg {
+      width: 21px;
+      height: 21px;
+    }
+    .app-title {
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* Sidebar Drawer (Garis 3) */
+    .menu-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .menu-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 160;
+      width: min(82vw, 300px);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(-102%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .menu-drawer.open {
+      transform: translateX(0);
+    }
+    .menu-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .menu-drawer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .menu-drawer-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .menu-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0 16px;
+    }
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .drawer-item:active {
+      background: var(--surface-muted);
+    }
     /* === End Sinkronisasi Visual === */
+
+    /* Toggle Switch Mode Gelap di Sidebar Drawer */
+    .drawer-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .drawer-toggle-row:active {
+      background: var(--surface-muted);
+    }
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--input-border);
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+    .toggle-switch.on {
+      background: var(--primary);
+    }
+    .toggle-switch.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Animasi ikon di tombol About & Cadangan Data */
+    @keyframes aboutPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(8deg); }
+    }
+    @keyframes aboutSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .btn-anim-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .icon-pulse {
+      animation: aboutPulse 2.2s ease-in-out infinite;
+    }
+    .about-btn-update:active .btn-anim-icon,
+    .about-btn-update:hover .btn-anim-icon {
+      animation: aboutSpin 0.8s linear infinite;
+    }
+    .settings-actions-grid .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .settings-actions-grid .btn svg,
+    .btn-with-icon svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* === Smooth Global Animations & Transitions (v1.1) === */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideRight {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Tab & Subpage transitions */
+    .tab-panel.active {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .settings-subpage.active {
+      animation: fadeSlideRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Modal Backdrop & Card smooth fade/scale */
+    .modal-backdrop {
+      display: flex !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-backdrop .modal {
+      transform: translateY(16px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Toast ultra smooth */
+    .toast {
+      transform: translateX(-50%) translateY(20px) scale(0.94) !important;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .toast.show {
+      opacity: 1 !important;
+      transform: translateX(-50%) translateY(0) scale(1) !important;
+    }
+
+    /* Sidebar Drawer smooth cubic-bezier */
+    .menu-drawer-backdrop {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .menu-drawer {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Interactive Buttons, Chips, Cards & Back button */
+    .btn,
+    .btn-settings-back,
+    .btn-theme,
+    .btn-icon-del,
+    .btn-home-fill,
+    .chip-btn,
+    .omset-filter-btn,
+    .omset-item,
+    .bottom-nav .tab-btn,
+    .drawer-item,
+    .drawer-toggle-row,
+    .settings-menu-item,
+    .expense-row-compact {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .btn-settings-back:active {
+      transform: scale(0.95);
+    }
+    .btn-settings-back svg {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-settings-back:active svg {
+      transform: translateX(3px);
+    }
+
+    .bottom-nav .tab-btn svg {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-nav .tab-btn.active svg {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    /* Smooth Dark/Light Mode color transitions */
+    body, header, .bottom-nav, .card, .settings-card, .stats-insight-card, .btc-chart-card, .stat-tile, .stat-card, .menu-drawer, .modal {
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2085,18 +2739,73 @@
   </section>
 
   <!-- Aplikasi Utama -->
+  <!-- Sidebar Drawer (Garis 3) -->
+  <div id="menuDrawerBackdrop" class="menu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="menuDrawer" class="menu-drawer" aria-label="Menu Pengaturan" aria-hidden="true">
+    <div class="menu-drawer-head">
+      <div class="menu-drawer-brand">
+        <div class="login-icon" style="width:36px;height:36px;font-size:15px;margin:0;border-radius:10px;">Rp</div>
+        <div>
+          <div class="menu-drawer-title">Rekapan Harian</div>
+          <div class="menu-drawer-sub">Menu &amp; Pengaturan</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="menu-drawer-body">
+      <div class="settings-section-label" style="margin: 4px 16px 6px;">Navigasi</div>
+      <button type="button" class="drawer-item" data-drawer-tab="tab-beranda">
+        <span class="settings-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <span class="settings-menu-text"><span class="settings-menu-title">Beranda</span></span>
+      </button>
+
+      <div class="settings-section-label" style="margin: 14px 16px 6px;">Pengaturan</div>
+      <button type="button" class="drawer-item" data-drawer-settings="sp-siklus">
+        <span class="settings-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="settings-menu-text"><span class="settings-menu-title">Siklus &amp; Sewa</span><span class="settings-menu-sub">Kelola siklus 30 hari &amp; sewa ruko</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-settings="sp-security">
+        <span class="settings-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="settings-menu-text"><span class="settings-menu-title">Keamanan Aplikasi</span><span class="settings-menu-sub">PIN Login &amp; Sidik Jari</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-settings="sp-data">
+        <span class="settings-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+        <span class="settings-menu-text"><span class="settings-menu-title">Cadangan Data</span><span class="settings-menu-sub">Export, Import &amp; Reset</span></span>
+      </button>
+      <button type="button" class="drawer-toggle-row" id="btnThemeToggle" role="switch" aria-checked="false" aria-label="Mode Gelap">
+        <span style="display:flex;align-items:center;gap:13px;">
+          <span class="settings-menu-icon">
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="settings-menu-text">
+            <span class="settings-menu-title">Mode Gelap</span>
+            <span class="settings-menu-sub" id="themeToggleSub">Tema terang aktif</span>
+          </span>
+        </span>
+        <span class="toggle-switch" id="themeToggleSwitch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="drawer-item" id="drawerOpenAbout">
+        <span class="settings-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+        <span class="settings-menu-text"><span class="settings-menu-title">Tentang Aplikasi</span><span class="settings-menu-sub">Versi v1.1 • Abdroxzi</span></span>
+      </button>
+    </div>
+  </aside>
+
   <div id="appShell">
     <header>
       <div class="container">
         <div class="header-top">
-          <h1 class="app-title">Rekapan Harian</h1>
-          <div class="header-actions">
-            <button type="button" class="btn-theme" id="btnThemeToggle" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema">
-              <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <div class="header-left">
+            <button type="button" class="btn-theme btn-menu-home" id="btnMenuHome" aria-label="Ke Beranda" title="Beranda">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
-            <span class="role-badge" id="roleBadge">Admin</span>
-            <span class="save-badge" id="saveStatus">Tersimpan</span>
+            <h1 class="app-title">Rekapan Harian</h1>
+          </div>
+          <div class="header-actions">
+
+
           </div>
         </div>
 
@@ -2111,6 +2820,29 @@
       <!-- Tab 0: Beranda -->
       <section id="tab-beranda" class="tab-panel active" role="tabpanel" style="margin-top: 14px;">
 
+        <!-- Opsi 1: Status Siklus & Progres Hari Ini -->
+        <div class="home-cycle-card" id="homeCycleCard">
+          <div class="home-cycle-top">
+            <div>
+              <div class="home-cycle-label">Siklus Aktif</div>
+              <div class="home-cycle-name" id="homeCycleName">Belum Ada Siklus</div>
+              <div class="home-cycle-range" id="homeCycleRange">Buat siklus 30 hari untuk mulai mencatat</div>
+            </div>
+            <span class="home-cycle-badge" id="homeCycleDays">0 / 30 hari</span>
+          </div>
+          <div class="home-cycle-progress">
+            <div class="home-cycle-progress-fill" id="homeCycleProgressFill"></div>
+          </div>
+          <div class="home-cycle-footer">
+            <span class="home-cycle-next" id="homeCycleNext">Siap mencatat hari ke-1</span>
+          </div>
+          <div class="home-cycle-actions">
+            <button type="button" class="btn btn-hero-secondary" id="btnBerandaInputExpense">+ Pengeluaran</button>
+            <button type="button" class="btn btn-hero-primary" id="btnBerandaInputOmset">+ Input Omset</button>
+          </div>
+        </div>
+
+        <!-- Opsi 3: Ringkasan 2x2 (default tampil 4 angka utama) -->
         <div class="card" style="padding: 14px;">
           <div class="card-header" style="margin-bottom: 10px;" id="summaryCardHeader">
             <h2 class="card-title">Ringkasan</h2>
@@ -2119,9 +2851,13 @@
             </button>
           </div>
           <div class="summary-grid compact" id="summaryGrid">
-            <div class="stat-card">
+            <div class="stat-card compact-keep">
               <span class="label">Total Omset</span>
               <div class="value" id="sumTotalOmset">Rp0</div>
+            </div>
+            <div class="stat-card compact-keep">
+              <span class="label">Sisa Bersih</span>
+              <div class="value" id="sumSisaBersih">Rp0</div>
             </div>
             <div class="stat-card">
               <span class="label">Bagian 10%</span>
@@ -2141,10 +2877,6 @@
               <div class="value" id="sumPengeluaranAlat">Rp0</div>
               <div class="sub-note">Potong Bos</div>
             </div>
-            <div class="stat-card">
-              <span class="label">Sisa Bersih</span>
-              <div class="value" id="sumSisaBersih">Rp0</div>
-            </div>
             <div class="stat-card highlight">
               <span class="label">Bagian Anda</span>
               <div class="value" id="sumBagianAnda">Rp0</div>
@@ -2158,12 +2890,12 @@
           </div>
         </div>
 
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">Akses Cepat</h2>
-          <div class="btn-group">
-            <button type="button" class="btn btn-primary" id="btnBerandaInputOmset">+ Input Omset</button>
-            <button type="button" class="btn btn-secondary" id="btnBerandaInputExpense">+ Pengeluaran</button>
+        <!-- Opsi 2: Aktivitas Terakhir -->
+        <div class="card" style="padding: 14px;">
+          <div class="card-header" style="margin-bottom: 6px;">
+            <h2 class="card-title">Aktivitas Terakhir</h2>
           </div>
+          <div class="recent-list" id="homeRecentList"></div>
         </div>
       </section>
 
@@ -2344,129 +3076,208 @@
       </section>
 
       <!-- Tab 4: Pengaturan -->
-      <section id="tab-pengaturan" class="tab-panel" role="tabpanel" style="margin-top: 10px;">
-        <div class="settings-section-label">Periode</div>
+      <section id="tab-pengaturan" class="tab-panel" role="tabpanel" style="margin-top: calc(12px + env(safe-area-inset-top));">
 
-        <div class="settings-card">
-          <div class="settings-card-head">
-            <div class="settings-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <div class="settings-head-text">
-              <h2 class="card-title">Kelola Siklus</h2>
-              <p class="settings-desc">Atur siklus 30 hari yang sedang berjalan.</p>
-            </div>
-          </div>
+        <!-- Menu Utama Pengaturan (Berderet ke Bawah) -->
+        <div id="settingsMenuView">
+          <div class="settings-section-label" style="margin-top: 2px;">Pengaturan</div>
+          <div class="settings-menu-list">
+            <button type="button" class="settings-menu-item" data-settings-open="sp-siklus">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">Kelola Siklus</span>
+                <span class="settings-menu-sub">Pilih, tambah, atau hapus siklus 30 hari</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
 
-          <div class="period-picker">
-            <label for="periodSelect">Siklus Aktif</label>
-            <select id="periodSelect" aria-label="Pilih Siklus"></select>
-          </div>
+            <button type="button" class="settings-menu-item" data-settings-open="sp-sewa">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">Sewa Ruko</span>
+                <span class="settings-menu-sub">Atur biaya sewa tahunan</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
 
-          <div class="settings-divider"></div>
+            <div class="settings-menu-divider"></div>
 
-          <div class="password-grid" style="margin-bottom: 10px;">
-            <div class="login-field" style="margin-bottom: 0;">
-              <label for="newCycleName">Nama Siklus Baru</label>
-              <input type="text" id="newCycleName" placeholder="Contoh: Des 2026">
-            </div>
-            <div class="login-field" style="margin-bottom: 0;">
-              <label for="newCycleStart">Tanggal Mulai</label>
-              <input type="date" id="newCycleStart">
-            </div>
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-primary" id="btnAddCycle">+ Tambah Siklus</button>
-            <button type="button" class="btn btn-danger" id="btnDeleteCycle" style="padding: 10px 14px; font-size: 13px;">Hapus Siklus</button>
+            <button type="button" class="settings-menu-item" data-settings-open="sp-pin">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">PIN Login</span>
+                <span class="settings-menu-sub">Kunci aplikasi dengan 4–6 angka</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button type="button" class="settings-menu-item" data-settings-open="sp-bio">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">Sidik Jari</span>
+                <span class="settings-menu-sub">Masuk cepat dengan biometrik HP</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="settings-menu-divider"></div>
+
+            <button type="button" class="settings-menu-item" data-settings-open="sp-data">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">Cadangan Data</span>
+                <span class="settings-menu-sub">Export JSON, CSV, Import &amp; Reset</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button type="button" class="settings-menu-item" id="btnOpenAbout">
+              <span class="settings-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="settings-menu-text">
+                <span class="settings-menu-title">Tentang Aplikasi</span>
+                <span class="settings-menu-sub">Versi v1.1 • Info update &amp; Abdroxzi</span>
+              </span>
+              <svg class="settings-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="settings-card">
-          <div class="settings-card-head">
-            <div class="settings-icon icon-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <!-- Sub-halaman: Kelola Siklus -->
+        <div id="sp-siklus" class="settings-subpage">
+          <div class="settings-back-bar">
+            <span class="settings-back-title">Siklus &amp; Sewa</span>
+            <button type="button" class="btn-settings-back" data-settings-back><span>Kembali</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+          <div class="settings-card">
+            <div class="period-picker">
+              <label for="periodSelect">Siklus Aktif</label>
+              <select id="periodSelect" aria-label="Pilih Siklus"></select>
             </div>
-            <div class="settings-head-text">
-              <h2 class="card-title">Sewa Ruko</h2>
-              <p class="settings-desc">Biaya per tahun otomatis dibagi 12 per bulan.</p>
+            <div class="settings-divider"></div>
+            <div class="password-grid" style="margin-bottom: 10px;">
+              <div class="login-field" style="margin-bottom: 0;">
+                <label for="newCycleName">Nama Siklus Baru</label>
+                <input type="text" id="newCycleName" placeholder="Contoh: Des 2026">
+              </div>
+              <div class="login-field" style="margin-bottom: 0;">
+                <label for="newCycleStart">Tanggal Mulai</label>
+                <input type="date" id="newCycleStart">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-with-icon" id="btnAddCycle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah Siklus</span>
+              </button>
+              <button type="button" class="btn btn-danger btn-with-icon" id="btnDeleteCycle" style="padding: 10px 14px; font-size: 13px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                <span>Hapus Siklus</span>
+              </button>
             </div>
           </div>
-          <label class="field-label" for="sewaTahunInput">Sewa per Tahun (Rp)</label>
-          <input type="text" id="sewaTahunInput" inputmode="numeric" placeholder="15.000.000">
-          <div class="settings-preview-pill">
-            <span>Sewa per Bulan</span>
-            <strong id="sewaBulanPreview">Rp1.250.000</strong>
+          <div class="settings-section-label">Sewa Ruko</div>
+          <div class="settings-card">
+            <p class="settings-desc" style="margin-bottom: 12px;">Biaya per tahun otomatis dibagi 12 per bulan.</p>
+            <label class="field-label" for="sewaTahunInput">Sewa per Tahun (Rp)</label>
+            <input type="text" id="sewaTahunInput" inputmode="numeric" placeholder="Belum diatur (contoh: 15.000.000)">
+            <div class="settings-preview-pill">
+              <span>Sewa per Bulan</span>
+              <strong id="sewaBulanPreview">Rp0</strong>
+            </div>
           </div>
         </div>
 
-        <div class="settings-section-label">Keamanan</div>
-
-        <div class="settings-card" id="passwordCard">
-          <div class="settings-card-head">
-            <div class="settings-icon">
+        <!-- Sub-halaman: Keamanan Aplikasi (PIN & Sidik Jari) -->
+        <div id="sp-security" class="settings-subpage">
+          <div class="settings-back-bar">
+            <span class="settings-back-title">Keamanan Aplikasi</span>
+            <button type="button" class="btn-settings-back" data-settings-back><span>Kembali</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+          <div class="settings-section-label">PIN Login</div>
+          <div class="settings-card" id="passwordCard">
+            <p class="settings-desc" style="margin-bottom: 12px;">Pakai 4–6 angka untuk kunci aplikasi.</p>
+            <div class="login-field">
+              <label for="oldPinInput">PIN Lama</label>
+              <input type="password" id="oldPinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN lama">
+            </div>
+            <div class="password-grid">
+              <div class="login-field">
+                <label for="newPinInput">PIN Baru (4–6 digit angka)</label>
+                <input type="password" id="newPinInput" inputmode="numeric" maxlength="6" placeholder="Contoh: 5678">
+              </div>
+              <div class="login-field">
+                <label for="confirmPinInput">Konfirmasi PIN Baru</label>
+                <input type="password" id="confirmPinInput" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN baru">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-block btn-with-icon" id="btnSavePin">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <div class="settings-head-text">
-              <h2 class="card-title">PIN Login</h2>
-              <p class="settings-desc">Pakai 4–6 angka untuk kunci aplikasi.</p>
-            </div>
+              <span>Simpan PIN</span>
+            </button>
+            <button type="button" class="btn btn-danger btn-block btn-with-icon hidden" id="btnDisablePin" style="margin-top:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              <span>Matikan PIN</span>
+            </button>
           </div>
-          <div class="login-field">
-            <label for="oldPinInput">PIN Lama</label>
-            <input type="password" id="oldPinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN lama">
-          </div>
-          <div class="password-grid">
-            <div class="login-field">
-              <label for="newPinInput">PIN Baru (4–6 digit angka)</label>
-              <input type="password" id="newPinInput" inputmode="numeric" maxlength="6" placeholder="Contoh: 5678">
+          <div class="settings-section-label">Sidik Jari</div>
+          <div class="settings-card" id="biometricCard">
+            <p class="settings-desc" style="margin-bottom: 12px;">Masuk cepat dengan sidik jari HP.</p>
+            <div id="bioStatusBox" class="bio-status-box">
+              Memeriksa dukungan sensor sidik jari perangkat...
             </div>
-            <div class="login-field">
-              <label for="confirmPinInput">Konfirmasi PIN Baru</label>
-              <input type="password" id="confirmPinInput" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN baru">
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-with-icon" id="btnEnableBio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+                <span>Aktifkan Sidik Jari</span>
+              </button>
+              <button type="button" class="btn btn-danger btn-with-icon hidden" id="btnDisableBio" style="padding: 10px 14px; font-size: 13px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                <span>Matikan Sidik Jari</span>
+              </button>
             </div>
-          </div>
-          <button type="button" class="btn btn-primary btn-block" id="btnSavePin">Simpan PIN</button>
-          <button type="button" class="btn btn-danger btn-block hidden" id="btnDisablePin" style="margin-top:8px;">Matikan PIN</button>
-        </div>
-
-        <div class="settings-card" id="biometricCard">
-          <div class="settings-card-head">
-            <div class="settings-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
-            </div>
-            <div class="settings-head-text">
-              <h2 class="card-title">Sidik Jari</h2>
-              <p class="settings-desc">Masuk cepat dengan sidik jari HP.</p>
-            </div>
-          </div>
-          <div id="bioStatusBox" class="bio-status-box">
-            Memeriksa dukungan sensor sidik jari perangkat...
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-primary" id="btnEnableBio">Aktifkan Sidik Jari</button>
-            <button type="button" class="btn btn-danger hidden" id="btnDisableBio" style="padding: 10px 14px; font-size: 13px;">Matikan Sidik Jari</button>
           </div>
         </div>
 
-        <div class="settings-section-label">Data</div>
-
-        <div class="settings-card">
-          <div class="settings-card-head">
-            <div class="settings-icon icon-slate">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <div class="settings-head-text">
-              <h2 class="card-title">Cadangan Data</h2>
-              <p class="settings-desc">Simpan atau pulihkan data aplikasi di sini.</p>
-            </div>
+        <!-- Sub-halaman: Cadangan Data -->
+        <div id="sp-data" class="settings-subpage">
+          <div class="settings-back-bar">
+            <span class="settings-back-title">Cadangan Data</span>
+            <button type="button" class="btn-settings-back" data-settings-back><span>Kembali</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
-          <div class="settings-actions-grid">
-            <button type="button" class="btn btn-primary" id="btnExport">Export JSON</button>
-            <button type="button" class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
-            <button type="button" class="btn btn-secondary" id="btnImportTrigger">Import JSON</button>
-            <button type="button" class="btn btn-danger" id="btnReset" style="padding: 10px 12px; font-size: 13px;">Reset Data</button>
+          <div class="settings-card">
+            <p class="settings-desc" style="margin-bottom: 12px;">Simpan atau pulihkan data aplikasi di sini.</p>
+            <div class="settings-actions-grid">
+              <button type="button" class="btn btn-primary" id="btnExport">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export JSON</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnExportCsv">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                <span>Export CSV</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnImportTrigger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Import JSON</span>
+              </button>
+              <button type="button" class="btn btn-danger" id="btnReset" style="padding: 10px 12px; font-size: 13px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                <span>Reset Data</span>
+              </button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
           </div>
-          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
         </div>
       </section>
     </main>
@@ -2483,15 +3294,11 @@
       </button>
       <button type="button" class="tab-btn" data-tab="tab-pengeluaran" role="tab" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-        <span>Pengeluaran</span>
+        <span>Biaya</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tab-statistik" role="tab" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Statistik</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-pengaturan" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Pengaturan</span>
       </button>
     </nav>
   </div>
@@ -2566,6 +3373,81 @@
     </div>
   </div>
 
+  <!-- Modal Popup Set Sewa Ruko -->
+  <div class="modal-backdrop" id="setSewaModal" role="dialog" aria-modal="true" aria-labelledby="setSewaModalTitle">
+    <div class="modal">
+      <h3 id="setSewaModalTitle">Atur Sewa Ruko Dulu</h3>
+      <p style="margin-bottom: 14px;">Biaya sewa ruko untuk siklus ini belum diatur. Masukkan nominal sewa per tahun agar pembagian hasil otomatis akurat.</p>
+      <div class="login-field" style="margin-bottom: 6px;">
+        <label for="setSewaModalInput">Sewa per Tahun (Rp)</label>
+        <input type="text" id="setSewaModalInput" inputmode="numeric" placeholder="Contoh: 15.000.000" style="width: 100%; padding: 12px 14px; font-weight: 700;">
+        <div class="sub-note" style="margin-top: 6px;">
+          Sewa per Bulan: <strong id="setSewaModalBulanPreview" style="color: var(--primary);">Rp0</strong>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" id="setSewaModalLater">Nanti</button>
+        <button type="button" class="btn btn-primary" id="setSewaModalSave">Simpan Sewa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Popup Tentang Aplikasi (About) -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal" style="max-width: 420px;">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div class="login-icon" style="width: 52px; height: 52px; font-size: 20px; margin-bottom: 10px;">Rp</div>
+        <h3 id="aboutModalTitle" style="margin: 0; font-size: 19px;">Rekapan Harian</h3>
+        <div style="margin-top: 4px;">
+          <span class="role-badge" style="font-size: 11px;">Versi v1.1</span>
+        </div>
+        <p style="margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5;">
+          <strong>Rekapan Harian</strong> membantu mencatat omset 30 hari, pengeluaran, sewa ruko, dan hitung bagi hasil secara otomatis. Semua data tersimpan aman di perangkat Anda tanpa perlu koneksi internet.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary);">
+        <div style="padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border);">
+          <strong style="display: block; color: var(--text); margin-bottom: 4px;">Cara Kerja Bagi Hasil</strong>
+          <ul style="margin: 0; padding-left: 16px;">
+            <li><strong>Rumus Bersih:</strong> <code>10% Omset - Sewa/Bulan - Biaya Bersama</code>, lalu hasilnya dibagi dua.</li>
+            <li><strong>Biaya Alat:</strong> Pengeluaran yang diberi kata <strong>Alat</strong> otomatis memotong <strong>Bagian Bos</strong> (Bagian Anda tetap utuh).</li>
+          </ul>
+        </div>
+
+        <div style="padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border);">
+          <strong style="display: block; color: var(--text); margin-bottom: 4px;">Apa yang Baru di v1.1</strong>
+          <ul style="margin: 0; padding-left: 16px;">
+            <li>Menu bawah lebih ringkas (4 tab) &amp; Pengaturan dipindah ke menu samping (garis tiga).</li>
+            <li>Deskripsi aplikasi diperjelas beserta ringkasan rumus bagi hasil.</li>
+            <li>Toast saat aplikasi terkunci sudah dihapus.</li>
+          </ul>
+        </div>
+
+        <div style="padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border);">
+          <strong style="display: block; color: var(--text); margin-bottom: 4px;">Keamanan &amp; Data Offline</strong>
+          <span>Aplikasi bekerja 100% tanpa kuota dan seluruh data tersimpan lokal di HP Anda. Rutin lakukan <strong>Export JSON</strong> di menu Cadangan Data sebagai cadangan saat ganti HP.</span>
+        </div>
+
+        <div style="text-align: center; padding-top: 6px; font-size: 12px; color: var(--muted);">
+          <strong style="color: var(--text);">Abdroxzi</strong><br>
+          &copy; 2026 Hak Cipta
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 16px;">
+        <a href="https://github.com/sopik613-sys/rekapan-harian-apk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary about-btn-update" style="text-decoration: none;">
+          <svg class="btn-anim-icon icon-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Cek Pembaruan</span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="aboutModalClose">
+          <svg class="btn-anim-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
 <!-- Toast Notifikasi -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2623,7 +3505,7 @@
       const BIO_GRACE_MS = 5 * 1000; // jeda 5 detik saat pindah aplikasi
       const BIO_ENABLED_KEY = 'rekapan_harian_bio_enabled_v1';
       const BIO_CRED_ID_KEY = 'rekapan_harian_bio_cred_id_v1';
-      const DEFAULT_SEWA_TAHUN = 15000000;
+      const DEFAULT_SEWA_TAHUN = 0;
 
       const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const BULAN_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -2847,20 +3729,20 @@
         if (enabled) {
           statusBox.classList.add('active');
           statusBox.innerHTML = '<strong>Status: Sidik jari aktif.</strong> Kamu bisa masuk menggunakan sensor sidik jari HP (PIN tetap tersedia sebagai cadangan).';
-          btnEnable.textContent = 'Sinkronkan Ulang Sidik Jari HP';
+          const span = btnEnable.querySelector('span'); if (span) span.textContent = 'Sinkronkan Ulang Sidik Jari HP'; else btnEnable.textContent = 'Sinkronkan Ulang Sidik Jari HP';
           btnDisable.classList.remove('hidden');
         } else if (capReady) {
           statusBox.innerHTML = '<strong>Status: Belum aktif.</strong> Aplikasi APK (Capacitor) mendukung sensor sidik jari native perangkat ini.';
-          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          const span = btnEnable.querySelector('span'); if (span) span.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP'; else btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
           btnDisable.classList.add('hidden');
         } else if (webReady) {
           statusBox.innerHTML = '<strong>Status: Belum aktif.</strong> Browser mendukung WebAuthn Passkey (sidik jari/biometrik bawaan HP).';
-          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          const span = btnEnable.querySelector('span'); if (span) span.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP'; else btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
           btnDisable.classList.add('hidden');
         } else {
           statusBox.classList.add('warn');
           statusBox.innerHTML = '<strong>Perhatian:</strong> Lingkungan saat ini (misalnya <code>file://</code> atau HTTP biasa) belum mendukung WebAuthn. Gunakan <strong>HTTPS</strong> atau build menjadi <strong>APK Capacitor</strong> untuk mengaktifkan sidik jari. Login PIN tetap berjalan normal.';
-          btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
+          const span = btnEnable.querySelector('span'); if (span) span.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP'; else btnEnable.textContent = 'Aktifkan / Sinkronkan Sidik Jari HP';
           btnDisable.classList.add('hidden');
         }
       }
@@ -3178,6 +4060,7 @@
         updateBioUI();
         renderPeriodSelect();
         renderAll();
+        maybePromptSetSewa();
         if (loadPin() && !isSessionRemembered()) {
           markActivity();
         } else {
@@ -3286,7 +4169,123 @@
         if (elStatSisa) elStatSisa.textContent = formatRp(calc.sisaBersih);
 
         document.getElementById('sewaBulanPreview').textContent = formatRp(calc.sewaBulan);
+        renderHomeExtras(calc);
         renderBtcChart();
+      }
+
+      function renderHomeExtras(calc) {
+        const nameEl = document.getElementById('homeCycleName');
+        const rangeEl = document.getElementById('homeCycleRange');
+        const daysEl = document.getElementById('homeCycleDays');
+        const fillEl = document.getElementById('homeCycleProgressFill');
+        const nextEl = document.getElementById('homeCycleNext');
+
+        const recentEl = document.getElementById('homeRecentList');
+
+        const def = getCurrentDef();
+        const period = getCurrentPeriod();
+
+        if (!def) {
+          if (nameEl) nameEl.textContent = 'Belum Ada Siklus';
+          if (rangeEl) rangeEl.textContent = 'Buat siklus 30 hari untuk mulai mencatat';
+          if (daysEl) daysEl.textContent = '0 / 30 hari';
+          if (fillEl) fillEl.style.width = '0%';
+          if (nextEl) nextEl.textContent = 'Atur siklus pertama Anda';
+          if (recentEl) {
+            recentEl.innerHTML = '<div class="empty-state" style="padding:14px;">Belum ada aktivitas tercatat.</div>';
+          }
+          return;
+        }
+
+        const endDate = addDays(def.start, 29).iso;
+        const pct = Math.min(100, Math.max(0, Math.round((calc.hariTerisi / 30) * 100)));
+        if (nameEl) nameEl.textContent = def.name || formatCycleNameFromDate(def.start) || 'Siklus Aktif';
+        if (rangeEl) rangeEl.textContent = `${formatShortDateId(def.start)} – ${formatShortDateId(endDate)}`;
+        if (daysEl) daysEl.textContent = `${calc.hariTerisi} / 30 hari`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+
+        const nextEmptyIdx = period.omset.findIndex(v => (Number(v) || 0) === 0);
+        if (nextEmptyIdx >= 0) {
+          const dNext = addDays(def.start, nextEmptyIdx);
+          if (nextEl) nextEl.textContent = `Hari ke-${nextEmptyIdx + 1} (${formatShortDateId(dNext.iso)}) belum diisi`;
+        } else {
+          if (nextEl) nextEl.textContent = 'Semua 30 hari sudah terisi penuh!';
+        }
+
+        if (!recentEl) return;
+        const items = [];
+        // Ambil omset yang sudah diisi (urut terbaru)
+        for (let i = 29; i >= 0; i--) {
+          const val = Number(period.omset[i]) || 0;
+          if (val > 0) {
+            const d = addDays(def.start, i);
+            items.push({
+              type: 'omset',
+              sortDate: d.iso,
+              title: `Omset Hari ${i + 1}`,
+              sub: `${formatShortDateId(d.iso)} • ${d.hari}`,
+              amount: val,
+              idx: i
+            });
+          }
+        }
+        // Ambil pengeluaran
+        period.expenses.forEach((exp, idx) => {
+          items.push({
+            type: 'expense',
+            sortDate: exp.tanggal || def.start,
+            title: (exp.keterangan || '').trim() || 'Pengeluaran',
+            sub: `${formatShortDateId(exp.tanggal || def.start)} • ${isAlatExpense(exp.keterangan) ? 'Alat (Bos)' : 'Bersama'}`,
+            amount: Number(exp.nominal) || 0,
+            idx
+          });
+        });
+
+        items.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+        const top = items.slice(0, 4);
+        recentEl.innerHTML = '';
+
+        if (!top.length) {
+          recentEl.innerHTML = '<div class="empty-state" style="padding:14px;">Belum ada omset atau pengeluaran di siklus ini.</div>';
+          return;
+        }
+
+        top.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'recent-item';
+
+          const left = document.createElement('div');
+          left.className = 'recent-item-left';
+
+          const icon = document.createElement('div');
+          icon.className = `recent-icon ${item.type}`;
+          icon.textContent = item.type === 'omset' ? '+Rp' : '-Rp';
+
+          const meta = document.createElement('div');
+          meta.className = 'recent-meta';
+
+          const title = document.createElement('div');
+          title.className = 'recent-title';
+          title.textContent = item.title;
+
+          const sub = document.createElement('div');
+          sub.className = 'recent-sub';
+          sub.textContent = item.sub;
+
+          meta.appendChild(title);
+          meta.appendChild(sub);
+          left.appendChild(icon);
+          left.appendChild(meta);
+
+          const amt = document.createElement('div');
+          amt.className = `recent-amt ${item.type}`;
+          amt.textContent = (item.type === 'omset' ? '+' : '-') + formatRp(item.amount);
+
+          row.appendChild(left);
+          row.appendChild(amt);
+
+          recentEl.appendChild(row);
+        });
       }
 
       function renderPeriodSelect() {
@@ -3539,19 +4538,130 @@
         renderAll();
       });
 
+      function switchTab(targetId) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isMatch = b.getAttribute('data-tab') === targetId;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add('active');
+        const bottomNav = document.querySelector('.bottom-nav');
+        if (bottomNav) bottomNav.classList.toggle('hidden', targetId === 'tab-pengaturan');
+        const appHeader = document.querySelector('header');
+        if (appHeader) appHeader.classList.toggle('hidden', targetId === 'tab-pengaturan');
+        document.body.style.paddingBottom = targetId === 'tab-pengaturan' ? 'calc(24px + env(safe-area-inset-bottom))' : '';
+        const settingsBtn = document.getElementById('btnOpenSettings');
+        if (settingsBtn) {
+          settingsBtn.style.color = targetId === 'tab-pengaturan' ? 'var(--primary)' : '';
+          settingsBtn.style.borderColor = targetId === 'tab-pengaturan' ? 'var(--primary-border)' : '';
+        }
+      }
+
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-tab');
-          document.querySelectorAll('.tab-btn').forEach(b => {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-          document.getElementById(targetId).classList.add('active');
+          switchTab(btn.getAttribute('data-tab'));
         });
       });
+
+      function showSettingsMenu() {
+        const menuView = document.getElementById('settingsMenuView');
+        if (menuView) menuView.style.display = 'block';
+        document.querySelectorAll('.settings-subpage').forEach(sp => sp.classList.remove('active'));
+      }
+
+      function openSettingsSubpage(spId) {
+        const menuView = document.getElementById('settingsMenuView');
+        if (menuView) menuView.style.display = 'none';
+        document.querySelectorAll('.settings-subpage').forEach(sp => {
+          sp.classList.toggle('active', sp.id === spId);
+        });
+      }
+
+      document.querySelectorAll('[data-settings-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openSettingsSubpage(btn.getAttribute('data-settings-open'));
+        });
+      });
+
+      document.querySelectorAll('[data-settings-back]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openMenuDrawer();
+        });
+      });
+
+      const menuDrawer = document.getElementById('menuDrawer');
+      const menuDrawerBackdrop = document.getElementById('menuDrawerBackdrop');
+
+      function openMenuDrawer() {
+        if (menuDrawer) {
+          menuDrawer.classList.add('open');
+          menuDrawer.setAttribute('aria-hidden', 'false');
+        }
+        if (menuDrawerBackdrop) {
+          menuDrawerBackdrop.classList.add('open');
+          menuDrawerBackdrop.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeMenuDrawer() {
+        if (menuDrawer) {
+          menuDrawer.classList.remove('open');
+          menuDrawer.setAttribute('aria-hidden', 'true');
+        }
+        if (menuDrawerBackdrop) {
+          menuDrawerBackdrop.classList.remove('open');
+          menuDrawerBackdrop.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      const btnMenuHome = document.getElementById('btnMenuHome');
+      if (btnMenuHome) {
+        btnMenuHome.setAttribute('aria-label', 'Buka Menu');
+        btnMenuHome.setAttribute('title', 'Menu');
+        btnMenuHome.addEventListener('click', openMenuDrawer);
+      }
+
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      if (btnCloseDrawer) btnCloseDrawer.addEventListener('click', closeMenuDrawer);
+      if (menuDrawerBackdrop) menuDrawerBackdrop.addEventListener('click', () => { closeMenuDrawer(); showSettingsMenu(); switchTab('tab-beranda'); window.scrollTo(0, 0); });
+
+      document.querySelectorAll('[data-drawer-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-drawer-tab');
+          closeMenuDrawer();
+          showSettingsMenu();
+          switchTab(targetTab);
+          window.scrollTo(0, 0);
+        });
+      });
+
+      document.querySelectorAll('[data-drawer-settings]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spId = btn.getAttribute('data-drawer-settings');
+          closeMenuDrawer();
+          switchTab('tab-pengaturan');
+          openSettingsSubpage(spId);
+          window.scrollTo(0, 0);
+        });
+      });
+
+      const drawerOpenAbout = document.getElementById('drawerOpenAbout');
+      if (drawerOpenAbout) {
+        drawerOpenAbout.addEventListener('click', () => {
+          closeMenuDrawer();
+          openAboutModal(true);
+        });
+      }
+
+      const btnOpenSettings = document.getElementById('btnOpenSettings');
+      if (btnOpenSettings) {
+        btnOpenSettings.addEventListener('click', () => {
+          showSettingsMenu();
+          switchTab('tab-pengaturan');
+        });
+      }
 
       document.getElementById('btnAddExpense').addEventListener('click', () => {
         openExpenseModal();
@@ -3578,7 +4688,7 @@
           const a = document.createElement('a');
           const stamp = getDefaultStartIso();
           a.href = url;
-          a.download = `Rekapan_Harian30Hari_Backup_${stamp}.json`;
+          a.download = `Rekapan_Harian_Backup_${stamp}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -3804,6 +4914,9 @@
         }
 
         savePin(newVal);
+        if (isSessionRemembered()) {
+          try { localStorage.setItem(PIN_TIME_KEY, String(Date.now())); } catch (e) {}
+        }
         oldPinEl.value = '';
         newPinEl.value = '';
         confirmPinEl.value = '';
@@ -3880,6 +4993,12 @@
           sun.classList.toggle('hidden', !isDark);
           moon.classList.toggle('hidden', isDark);
         }
+        const sw = document.getElementById('themeToggleSwitch');
+        if (sw) sw.classList.toggle('on', isDark);
+        const btn = document.getElementById('btnThemeToggle');
+        if (btn) btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+        const sub = document.getElementById('themeToggleSub');
+        if (sub) sub.textContent = isDark ? 'Tema gelap aktif' : 'Tema terang aktif';
       }
 
       function initTheme() {
@@ -3941,8 +5060,8 @@
           const nameInput = document.getElementById('newCycleName');
           const startInput = document.getElementById('newCycleStart');
           const nextNum = state.cycles.length + 1;
-          const name = (nameInput.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
           const start = (startInput.value || '').trim();
+          const name = (nameInput.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
           if (!start) {
             showToast('Pilih tanggal mulai siklus terlebih dahulu');
             return;
@@ -3960,8 +5079,8 @@
           renderPeriodSelect();
           renderAll();
           showToast(`Siklus "${name}" (${start}) aktif & tersinkron`);
-          const berandaNavBtn = document.querySelector('.bottom-nav .tab-btn[data-tab="tab-beranda"]');
-          if (berandaNavBtn) berandaNavBtn.click();
+          sewaPromptDismissed = false;
+          openSetSewaModal();
         });
       }
 
@@ -4065,6 +5184,7 @@
       if (btnBerandaInputOmset) {
         btnBerandaInputOmset.addEventListener('click', () => openOmsetModal());
       }
+
 
 
 
@@ -4222,8 +5342,8 @@
       if (setCycleModalSave) {
         setCycleModalSave.addEventListener('click', () => {
           const nextNum = state.cycles.length + 1;
-          const name = (setCycleModalName.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
           const start = (setCycleModalStart.value || '').trim();
+          const name = (setCycleModalName.value || '').trim() || formatCycleNameFromDate(start) || `Siklus ${nextNum}`;
           if (!start) {
             showToast('Pilih tanggal mulai siklus terlebih dahulu');
             return;
@@ -4243,12 +5363,97 @@
         });
       }
 
+
+      // Popup Modal Set Sewa Ruko (muncul jika sewa ruko belum diatur)
+      const setSewaModal = document.getElementById('setSewaModal');
+      const setSewaModalInput = document.getElementById('setSewaModalInput');
+      const setSewaModalBulanPreview = document.getElementById('setSewaModalBulanPreview');
+      let sewaPromptDismissed = false;
+
+      function openSetSewaModal() {
+        if (!hasActiveCycle() || !setSewaModal) return;
+        const period = getCurrentPeriod();
+        setSewaModalInput.value = period.sewaTahun > 0 ? formatNumberDots(period.sewaTahun) : '';
+        if (setSewaModalBulanPreview) {
+          setSewaModalBulanPreview.textContent = formatRp((Number(period.sewaTahun) || 0) / 12);
+        }
+        setSewaModal.classList.add('open');
+        setTimeout(() => setSewaModalInput.focus(), 120);
+      }
+
+      function closeSetSewaModal() {
+        if (setSewaModal) setSewaModal.classList.remove('open');
+      }
+
+      if (setSewaModalInput) {
+        setSewaModalInput.addEventListener('input', () => {
+          const formatted = formatNumberDots(setSewaModalInput.value);
+          setSewaModalInput.value = formatted;
+          if (setSewaModalBulanPreview) {
+            setSewaModalBulanPreview.textContent = formatRp(parseNumberDots(formatted) / 12);
+          }
+        });
+      }
+
+      const setSewaModalLater = document.getElementById('setSewaModalLater');
+      if (setSewaModalLater) {
+        setSewaModalLater.addEventListener('click', () => {
+          sewaPromptDismissed = true;
+          closeSetSewaModal();
+        });
+      }
+
+      const setSewaModalSave = document.getElementById('setSewaModalSave');
+      if (setSewaModalSave) {
+        setSewaModalSave.addEventListener('click', () => {
+          const val = parseNumberDots(setSewaModalInput.value);
+          if (val <= 0) {
+            showToast('Masukkan nominal sewa ruko per tahun');
+            return;
+          }
+          const period = getCurrentPeriod();
+          period.sewaTahun = val;
+          saveState();
+          renderAll();
+          closeSetSewaModal();
+          showToast('Sewa ruko berhasil disimpan: ' + formatRp(val) + '/thn');
+        });
+      }
+
+      function maybePromptSetSewa() {
+        if (!hasActiveCycle() || sewaPromptDismissed) return;
+        const period = getCurrentPeriod();
+        if (!period.sewaTahun || Number(period.sewaTahun) <= 0) {
+          setTimeout(openSetSewaModal, 250);
+        }
+      }
+
+      // Modal Tentang Aplikasi (About)
+      const aboutModal = document.getElementById('aboutModal');
+      let aboutOpenedFromDrawer = false;
+      function openAboutModal(fromDrawer = false) {
+        aboutOpenedFromDrawer = !!fromDrawer;
+        if (aboutModal) aboutModal.classList.add('open');
+      }
+      function closeAboutModal() {
+        if (aboutModal) aboutModal.classList.remove('open');
+        if (aboutOpenedFromDrawer) {
+          aboutOpenedFromDrawer = false;
+          openMenuDrawer();
+        }
+      }
+      const btnOpenAbout = document.getElementById('btnOpenAbout');
+      if (btnOpenAbout) btnOpenAbout.addEventListener('click', openAboutModal);
+      const aboutModalClose = document.getElementById('aboutModalClose');
+      if (aboutModalClose) aboutModalClose.addEventListener('click', closeAboutModal);
+
       // Tutup modal saat klik area backdrop
       [
         { el: document.getElementById('confirmModal'), close: closeConfirm },
         { el: document.getElementById('omsetModal'), close: closeOmsetModal },
         { el: document.getElementById('expenseModal'), close: closeExpenseModal },
-        { el: document.getElementById('setCycleModal'), close: closeSetCycleModal }
+        { el: document.getElementById('setCycleModal'), close: closeSetCycleModal },
+        { el: document.getElementById('aboutModal'), close: closeAboutModal }
       ].forEach(({ el, close }) => {
         if (!el) return;
         el.addEventListener('click', (e) => {
@@ -4263,6 +5468,7 @@
         else if (document.getElementById('omsetModal').classList.contains('open')) closeOmsetModal();
         else if (document.getElementById('expenseModal').classList.contains('open')) closeExpenseModal();
         else if (document.getElementById('setCycleModal').classList.contains('open')) closeSetCycleModal();
+        else if (document.getElementById('aboutModal').classList.contains('open')) closeAboutModal();
       });
 
 
@@ -4445,7 +5651,6 @@
         clearTimeout(idleTimer);
         clearSession();
         showLogin(true);
-        showToast('Sesi berakhir (5 menit tanpa aktivitas), masukkan PIN');
       }
 
       function resetIdleTimer() {
@@ -4482,7 +5687,6 @@
             if (isPinSessionExpired()) {
               clearSession();
               showLogin(false);
-              showToast('Sesi PIN 24 jam berakhir, silakan masukkan PIN');
               return;
             }
             const bgAt = Number(sessionStorage.getItem(BIO_BG_KEY) || 0);
