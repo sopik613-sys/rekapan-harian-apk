@@ -4745,23 +4745,47 @@
         saveState();
       });
 
-      document.getElementById('btnExport').addEventListener('click', () => {
+      async function shareOrDownloadFile(content, filename, mimeType, successMsg) {
         try {
-          const dataStr = JSON.stringify(state, null, 2);
-          const blob = new Blob([dataStr], { type: 'application/json' });
+          const blob = new Blob([content], { type: mimeType });
+          const file = new File([blob], filename, { type: mimeType });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: filename
+            });
+            showToast(successMsg);
+            return;
+          }
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+        try {
+          const blob = new Blob([content], { type: mimeType });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          const stamp = getDefaultStartIso();
           a.href = url;
-          a.download = `Rekapan_Harian_Backup_${stamp}.json`;
+          a.download = filename;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('File backup JSON berhasil diunduh');
+          showToast(successMsg);
         } catch (err) {
-          showToast('Gagal mengekspor data');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(content).then(() => {
+              showToast('Backup disalin ke clipboard!');
+            }).catch(() => showToast('Gagal mengekspor data'));
+          } else {
+            showToast('Gagal mengekspor data');
+          }
         }
+      }
+
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const dataStr = JSON.stringify(state, null, 2);
+        const stamp = getDefaultStartIso();
+        shareOrDownloadFile(dataStr, `Rekapan_Harian_Backup_${stamp}.json`, 'application/json', 'Backup JSON siap disimpan/dibagikan');
       });
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -4778,17 +4802,8 @@
             const omsetVal = Number(period.omset[i]) || 0;
             lines.push(`${i + 1},${d.iso},${d.hari},${omsetVal},${omsetVal * 0.1}`);
           }
-          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
           const safeName = def.name.replace(/[^a-zA-Z0-9_-]+/g, '_');
-          a.href = url;
-          a.download = `Rekapan_${safeName}.csv`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('File CSV berhasil diunduh');
+          shareOrDownloadFile(lines.join('\n'), `Rekapan_${safeName}.csv`, 'text/csv;charset=utf-8;', 'File CSV siap disimpan/dibagikan');
         } catch (err) {
           showToast('Gagal mengekspor CSV');
         }
